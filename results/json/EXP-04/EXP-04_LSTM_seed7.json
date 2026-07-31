@@ -1,0 +1,32 @@
+{
+  "experiment_id": "EXP-04",
+  "run_id": "EXP-04_LSTM_seed7",
+  "date_started": "2026-07-31 07:59:37",
+  "date_finished": "2026-07-31 08:00:00",
+  "git_commit": "unknown",
+  "hardware": "Tesla T4",
+  "dataset": "MBPP",
+  "model_name": "LSTM",
+  "seed": 7,
+  "config": {
+    "gate": null,
+    "vocab_size": 2032,
+    "d_model": 140,
+    "n_layers": 2,
+    "dropout": 0.1
+  },
+  "parameter_count": 600600,
+  "trainable_parameter_count": 600600,
+  "epochs_completed": 0,
+  "early_stopped": false,
+  "best_epoch": 15,
+  "best_val_ppl": 31.4260585468864,
+  "best_val_acc": 0.5030626358427188,
+  "best_role_acc": NaN,
+  "test_ppl": 31.4260585468864,
+  "train_tokens_per_second": 655067.6756159656,
+  "peak_gpu_memory_mb": 81.11616,
+  "status": "completed",
+  "failure_reason": null,
+  "notes": ""
+}

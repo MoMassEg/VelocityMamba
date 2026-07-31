@@ -1,0 +1,7 @@
+dataclasses
+numpy
+torch
+transformers
+datasets
+scipy
+pyyaml

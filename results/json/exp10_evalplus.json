@@ -1,0 +1,78 @@
+{
+  "status": "completed",
+  "n_tasks": 3,
+  "results": {
+    "B1-NoGate": {
+      "model": "B1-NoGate",
+      "benchmark": "evalplus_synthetic",
+      "n_tasks": 3,
+      "pass@1_base": 0.0,
+      "pass@1_plus": 0.0,
+      "degradation": 0.0
+    },
+    "B2-Uniform": {
+      "model": "B2-Uniform",
+      "benchmark": "evalplus_synthetic",
+      "n_tasks": 3,
+      "pass@1_base": 0.0,
+      "pass@1_plus": 0.0,
+      "degradation": 0.0
+    },
+    "B3-Fixed": {
+      "model": "B3-Fixed",
+      "benchmark": "evalplus_synthetic",
+      "n_tasks": 3,
+      "pass@1_base": 0.0,
+      "pass@1_plus": 0.0,
+      "degradation": 0.0
+    },
+    "B4-Static": {
+      "model": "B4-Static",
+      "benchmark": "evalplus_synthetic",
+      "n_tasks": 3,
+      "pass@1_base": 0.0,
+      "pass@1_plus": 0.0,
+      "degradation": 0.0
+    },
+    "VelocityMamba-default": {
+      "model": "VelocityMamba-default",
+      "benchmark": "evalplus_synthetic",
+      "n_tasks": 3,
+      "pass@1_base": 0.0,
+      "pass@1_plus": 0.0,
+      "degradation": 0.0
+    },
+    "VelocityMamba-best": {
+      "model": "VelocityMamba-best",
+      "benchmark": "evalplus_synthetic",
+      "n_tasks": 3,
+      "pass@1_base": 0.0,
+      "pass@1_plus": 0.0,
+      "degradation": 0.0
+    },
+    "LSTM": {
+      "model": "LSTM",
+      "benchmark": "evalplus_synthetic",
+      "n_tasks": 3,
+      "pass@1_base": 0.0,
+      "pass@1_plus": 0.0,
+      "degradation": 0.0
+    },
+    "GRU": {
+      "model": "GRU",
+      "benchmark": "evalplus_synthetic",
+      "n_tasks": 3,
+      "pass@1_base": 0.0,
+      "pass@1_plus": 0.0,
+      "degradation": 0.0
+    },
+    "Transformer": {
+      "model": "Transformer",
+      "benchmark": "evalplus_synthetic",
+      "n_tasks": 3,
+      "pass@1_base": 0.0,
+      "pass@1_plus": 0.0,
+      "degradation": 0.0
+    }
+  }
+}

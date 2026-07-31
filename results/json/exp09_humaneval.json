@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "n_tasks": 5,
+  "results": {
+    "B1-NoGate": 0.0,
+    "B2-Uniform": 0.0,
+    "B3-Fixed": 0.0,
+    "B4-Static": 0.0,
+    "VelocityMamba-default": 0.0,
+    "VelocityMamba-best": 0.0,
+    "LSTM": 0.0,
+    "GRU": 0.0,
+    "Transformer": 0.0
+  }
+}

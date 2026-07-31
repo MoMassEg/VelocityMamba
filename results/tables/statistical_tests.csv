@@ -1,0 +1,8 @@
+comparison_id,reason,metric,model_a,model_b,n_seeds,mean_a,mean_b,mean_diff,paired_t,paired_p,welch_p,wilcoxon_p,cohens_d,significant_0_05,winner,notes
+T1,velocity/tuned SDG beats strongest internal,val_ppl,VelocityMamba-best,B4-Static,3,25.264,29.015,3.751,-0.8524,0.4838,0.4916,0.75,-0.62,no,A,velocity/tuned SDG beats strongest internal
+T2,overall gain over no-gate baseline,val_ppl,VelocityMamba-best,B1-NoGate,3,25.264,26.516,1.252,-0.6642,0.5749,0.7397,0.75,-0.301,no,A,overall gain over no-gate baseline
+T3,beats external transformer baseline,val_ppl,VelocityMamba-best,Transformer,3,25.264,84.683,59.419,-42.466,0.0006,0.0008,0.25,-8.798,YES,A,beats external transformer baseline
+T4,beats LSTM,val_ppl,VelocityMamba-best,LSTM,3,25.264,41.67,16.406,-6.0766,0.026,0.0684,0.25,-2.19,YES,A,beats LSTM
+T5,beats GRU,val_ppl,VelocityMamba-best,GRU,3,25.264,42.937,17.673,-6.9243,0.0202,0.0291,0.25,-2.807,YES,A,beats GRU
+T6,default SDG beats static,val_ppl,VelocityMamba-default,B4-Static,3,24.443,29.015,4.572,-1.1861,0.3574,0.3547,0.25,-0.933,no,A,default SDG beats static
+T7,best > default config,val_ppl,VelocityMamba-best,VelocityMamba-default,3,25.264,24.443,-0.821,0.4196,0.7156,0.8249,0.75,0.2,no,B,best > default config

@@ -1,0 +1,20 @@
+{
+  "name": "MBPP",
+  "source": "google-research-datasets/mbpp",
+  "license": "CC-BY-4.0",
+  "filtering": {
+    "min_chars": 30,
+    "max_chars": 800,
+    "requires_valid_ast": true,
+    "requires_keywords": [
+      "import",
+      "for",
+      "return",
+      "if",
+      "def",
+      "class",
+      "while"
+    ],
+    "deduplication": "by task_id"
+  }
+}

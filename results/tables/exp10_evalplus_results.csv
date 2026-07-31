@@ -1,0 +1,10 @@
+model,benchmark,n_tasks,pass@1_base,pass@1_plus,degradation
+B1-NoGate,evalplus_synthetic,3,0.0,0.0,0.0
+B2-Uniform,evalplus_synthetic,3,0.0,0.0,0.0
+B3-Fixed,evalplus_synthetic,3,0.0,0.0,0.0
+B4-Static,evalplus_synthetic,3,0.0,0.0,0.0
+VelocityMamba-default,evalplus_synthetic,3,0.0,0.0,0.0
+VelocityMamba-best,evalplus_synthetic,3,0.0,0.0,0.0
+LSTM,evalplus_synthetic,3,0.0,0.0,0.0
+GRU,evalplus_synthetic,3,0.0,0.0,0.0
+Transformer,evalplus_synthetic,3,0.0,0.0,0.0

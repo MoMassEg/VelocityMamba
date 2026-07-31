@@ -1,0 +1,10 @@
+model,benchmark,n_tasks,pass@1
+B1-NoGate,humaneval_synthetic,5,0.0
+B2-Uniform,humaneval_synthetic,5,0.0
+B3-Fixed,humaneval_synthetic,5,0.0
+B4-Static,humaneval_synthetic,5,0.0
+VelocityMamba-default,humaneval_synthetic,5,0.0
+VelocityMamba-best,humaneval_synthetic,5,0.0
+LSTM,humaneval_synthetic,5,0.0
+GRU,humaneval_synthetic,5,0.0
+Transformer,humaneval_synthetic,5,0.0

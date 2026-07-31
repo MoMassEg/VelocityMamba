@@ -1,0 +1,10 @@
+model,pass@1,pass@5,pass@10,syntax_rate,compile_rate,n_tasks,n_samples_per_task
+B1-NoGate,0.0,0.0,0.0,0.0,0.0,5,10
+B2-Uniform,0.0,0.0,0.0,0.0,0.0,5,10
+B3-Fixed,0.0,0.0,0.0,0.0,0.0,5,10
+B4-Static,0.0,0.0,0.0,0.0,0.0,5,10
+VelocityMamba-default,0.0,0.0,0.0,0.0,0.0,5,10
+VelocityMamba-best,0.0,0.0,0.0,0.0,0.0,5,10
+LSTM,0.0,0.0,0.0,0.0,0.0,5,10
+GRU,0.0,0.0,0.0,0.0,0.0,5,10
+Transformer,0.0,0.0,0.0,0.0,0.0,5,10

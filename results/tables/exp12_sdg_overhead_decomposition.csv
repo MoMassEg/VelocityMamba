@@ -1,0 +1,3 @@
+seq_len,t_nogate_ms,t_sdg_nod_ms,t_sdg_ms,gate_overhead_ms,velocity_overhead_ms,role_mlp_ms,gate_pct,vel_pct
+64,47.149,64.093,69.77,22.621,5.677,0.132,32.4,8.1
+256,179.864,231.044,266.131,86.267,35.087,0.195,32.4,13.2

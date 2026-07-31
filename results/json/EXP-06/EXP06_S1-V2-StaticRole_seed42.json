@@ -1,0 +1,31 @@
+{
+  "experiment_id": "EXP-06",
+  "run_id": "EXP06_S1-V2-StaticRole_seed42",
+  "date_started": "2026-07-31 08:44:18",
+  "date_finished": "2026-07-31 08:50:42",
+  "git_commit": "unknown",
+  "hardware": "Tesla T4",
+  "dataset": "MBPP",
+  "model_name": "S1-V2-StaticRole",
+  "seed": 42,
+  "config": {
+    "setting": "S1",
+    "lambda": 0.05,
+    "D_r": 16,
+    "gate_type": "static"
+  },
+  "parameter_count": 482214,
+  "trainable_parameter_count": 0,
+  "epochs_completed": 0,
+  "early_stopped": false,
+  "best_epoch": 12,
+  "best_val_ppl": 36.21913388074118,
+  "best_val_acc": 0.45307830245068736,
+  "best_role_acc": null,
+  "test_ppl": 36.21913388074118,
+  "train_tokens_per_second": 7222.6732531726875,
+  "peak_gpu_memory_mb": null,
+  "status": "completed",
+  "failure_reason": null,
+  "notes": ""
+}

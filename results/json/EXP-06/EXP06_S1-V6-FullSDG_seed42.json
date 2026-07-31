@@ -1,0 +1,31 @@
+{
+  "experiment_id": "EXP-06",
+  "run_id": "EXP06_S1-V6-FullSDG_seed42",
+  "date_started": "2026-07-31 10:12:01",
+  "date_finished": "2026-07-31 10:19:47",
+  "git_commit": "unknown",
+  "hardware": "Tesla T4",
+  "dataset": "MBPP",
+  "model_name": "S1-V6-FullSDG",
+  "seed": 42,
+  "config": {
+    "setting": "S1",
+    "lambda": 0.05,
+    "D_r": 16,
+    "gate_type": "sdg"
+  },
+  "parameter_count": 523542,
+  "trainable_parameter_count": 0,
+  "epochs_completed": 0,
+  "early_stopped": false,
+  "best_epoch": 12,
+  "best_val_ppl": 29.426300127500156,
+  "best_val_acc": 0.46456797502822605,
+  "best_role_acc": null,
+  "test_ppl": 29.426300127500156,
+  "train_tokens_per_second": 5967.364291584199,
+  "peak_gpu_memory_mb": null,
+  "status": "completed",
+  "failure_reason": null,
+  "notes": ""
+}

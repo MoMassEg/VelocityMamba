@@ -1,0 +1,31 @@
+{
+  "experiment_id": "EXP-06",
+  "run_id": "EXP06_S4-V4-VelocityOnly_seed123",
+  "date_started": "2026-07-31 12:17:01",
+  "date_finished": "2026-07-31 12:24:04",
+  "git_commit": "unknown",
+  "hardware": "Tesla T4",
+  "dataset": "MBPP",
+  "model_name": "S4-V4-VelocityOnly",
+  "seed": 123,
+  "config": {
+    "setting": "S4",
+    "lambda": 0.2,
+    "D_r": 32,
+    "gate_type": "velocity_only"
+  },
+  "parameter_count": 518646,
+  "trainable_parameter_count": 0,
+  "epochs_completed": 0,
+  "early_stopped": false,
+  "best_epoch": 12,
+  "best_val_ppl": 29.451150459061132,
+  "best_val_acc": 0.4571308321308321,
+  "best_role_acc": null,
+  "test_ppl": 29.451150459061132,
+  "train_tokens_per_second": 6506.414442995906,
+  "peak_gpu_memory_mb": null,
+  "status": "completed",
+  "failure_reason": null,
+  "notes": ""
+}

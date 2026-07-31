@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Statistical significance tests.}
+\label{tab:stats}
+\begin{tabular}{llrrr}
+\toprule
+Pair & Comparison & $\Delta$PPL & $p$ (paired) & Cohen's $d$ \\
+\midrule
+T1 & VelocityMamba-best vs B4-Static & +3.75 & 0.4838 & -0.620 \\
+T2 & VelocityMamba-best vs B1-NoGate & +1.25 & 0.5749 & -0.301 \\
+T3$^{*}$ & VelocityMamba-best vs Transformer & +59.42 & 0.0006 & -8.798 \\
+T4$^{*}$ & VelocityMamba-best vs LSTM & +16.41 & 0.0260 & -2.190 \\
+T5$^{*}$ & VelocityMamba-best vs GRU & +17.67 & 0.0202 & -2.807 \\
+T6 & VelocityMamba-default vs B4-Static & +4.57 & 0.3574 & -0.933 \\
+T7 & VelocityMamba-best vs VelocityMamba-default & -0.82 & 0.7156 & 0.200 \\
+\bottomrule
+\end{tabular}
+\note{$^{*}p<0.05$. $t_{0.025,2}=4.303$.}
+\end{table}

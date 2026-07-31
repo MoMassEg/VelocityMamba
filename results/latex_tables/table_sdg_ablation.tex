@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{SDG ablation at S4 ($\lambda=0.20$, $D_r=32$), 3 seeds.}
+\label{tab:ablation}
+\begin{tabular}{llr}
+\toprule
+Variant & Description & Val PPL$\downarrow$ \\
+\midrule
+S4-V0-NoGate & no gate & 26.90$\pm$2.06 \\
+S4-V1-ContentGate & dynamic gate from u_t only & 29.03$\pm$0.61 \\
+S4-V2-StaticRole & static role gate (B4-like) & 29.36$\pm$6.15 \\
+S4-V3-RoleOnly & role embedding, no velocity & 27.29$\pm$3.70 \\
+S4-V4-VelocityOnly & velocity only, no role emb in gate & 28.52$\pm$3.55 \\
+S4-V5-FullSDG-NoAux & full SDG, aux=0 & 27.67$\pm$3.53 \\
+S4-V6-FullSDG & full SDG (proposed) & 27.67$\pm$3.53 \\
+S4-V7-FrozenEmb & full SDG, frozen role embeddings & 27.71$\pm$3.61 \\
+\bottomrule
+\end{tabular}
+\end{table}

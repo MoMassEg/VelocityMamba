@@ -1,0 +1,10 @@
+model,dataset,n_snippets,val_ppl,notes
+B1-NoGate,synthetic_python,20,52.223,cross-dataset transfer
+B2-Uniform,synthetic_python,20,98.046,cross-dataset transfer
+B3-Fixed,synthetic_python,20,98.624,cross-dataset transfer
+B4-Static,synthetic_python,20,98.902,cross-dataset transfer
+VelocityMamba-default,synthetic_python,20,53.076,cross-dataset transfer
+VelocityMamba-best,synthetic_python,20,50.357,cross-dataset transfer
+LSTM,synthetic_python,20,187.929,cross-dataset transfer
+GRU,synthetic_python,20,265.135,cross-dataset transfer
+Transformer,synthetic_python,20,234.331,cross-dataset transfer

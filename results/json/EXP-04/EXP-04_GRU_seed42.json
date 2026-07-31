@@ -1,0 +1,32 @@
+{
+  "experiment_id": "EXP-04",
+  "run_id": "EXP-04_GRU_seed42",
+  "date_started": "2026-07-31 08:01:01",
+  "date_finished": "2026-07-31 08:01:16",
+  "git_commit": "unknown",
+  "hardware": "Tesla T4",
+  "dataset": "MBPP",
+  "model_name": "GRU",
+  "seed": 42,
+  "config": {
+    "gate": null,
+    "vocab_size": 2032,
+    "d_model": 140,
+    "n_layers": 2,
+    "dropout": 0.1
+  },
+  "parameter_count": 521640,
+  "trainable_parameter_count": 521640,
+  "epochs_completed": 0,
+  "early_stopped": false,
+  "best_epoch": 15,
+  "best_val_ppl": 47.2730474694862,
+  "best_val_acc": 0.4745301188815833,
+  "best_role_acc": NaN,
+  "test_ppl": 47.2730474694862,
+  "train_tokens_per_second": 1074387.0328732256,
+  "peak_gpu_memory_mb": 81.406976,
+  "status": "completed",
+  "failure_reason": null,
+  "notes": ""
+}

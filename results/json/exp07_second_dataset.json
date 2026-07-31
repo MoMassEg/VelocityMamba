@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "n_snippets": 20,
+  "results": {
+    "B1-NoGate": 52.223,
+    "B2-Uniform": 98.046,
+    "B3-Fixed": 98.624,
+    "B4-Static": 98.902,
+    "VelocityMamba-default": 53.076,
+    "VelocityMamba-best": 50.357,
+    "LSTM": 187.929,
+    "GRU": 265.135,
+    "Transformer": 234.331
+  }
+}

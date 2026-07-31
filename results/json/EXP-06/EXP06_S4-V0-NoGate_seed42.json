@@ -1,0 +1,31 @@
+{
+  "experiment_id": "EXP-06",
+  "run_id": "EXP06_S4-V0-NoGate_seed42",
+  "date_started": "2026-07-31 10:55:23",
+  "date_finished": "2026-07-31 11:00:46",
+  "git_commit": "unknown",
+  "hardware": "Tesla T4",
+  "dataset": "MBPP",
+  "model_name": "S4-V0-NoGate",
+  "seed": 42,
+  "config": {
+    "setting": "S4",
+    "lambda": 0.2,
+    "D_r": 32,
+    "gate_type": "none"
+  },
+  "parameter_count": 473314,
+  "trainable_parameter_count": 0,
+  "epochs_completed": 0,
+  "early_stopped": false,
+  "best_epoch": 12,
+  "best_val_ppl": 27.465601546506598,
+  "best_val_acc": 0.4629076177193332,
+  "best_role_acc": null,
+  "test_ppl": 27.465601546506598,
+  "train_tokens_per_second": 8596.035071595543,
+  "peak_gpu_memory_mb": null,
+  "status": "completed",
+  "failure_reason": null,
+  "notes": ""
+}

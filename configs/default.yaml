@@ -1,0 +1,16 @@
+d_model: 128
+n_layers: 2
+d_state: 16
+headdim: 32
+expand: 2
+label_smoothing: 0.05
+aux_lambda: 0.05
+role_dim: 16
+epochs: 20
+base_lr: 0.0003
+gate_lr_mult: 3.0
+grad_clip: 1.0
+patience: 7
+warmup_frac: 0.10
+ema_decay: 0.995
+T_restart: 5
