@@ -1,7 +1,22 @@
-dataclasses
-numpy
-torch
-transformers
-datasets
-scipy
-pyyaml
+# ── VelocityMamba dependencies ─────────────────────────────────────────────
+# Install with:  pip install -r requirements.txt
+#
+# CUDA build of PyTorch must be installed separately; see:
+#   https://pytorch.org/get-started/locally/
+
+# Core deep-learning stack
+torch>=2.1.0
+einops>=0.7.0
+
+# Data
+datasets>=2.18.0     # HuggingFace datasets (MBPP loading)
+
+# Science / statistics
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Config
+pyyaml>=6.0
+
+# Utilities
+dataclasses; python_version < "3.7"

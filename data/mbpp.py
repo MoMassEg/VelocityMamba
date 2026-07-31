@@ -4,6 +4,8 @@ import random
 import hashlib
 from typing import List, Tuple, Dict, Set
 
+import torch
+
 _ROLES = ["OTHER", "DEF", "CLASS", "FOR", "IF", "IMPORT", "STRING", "COMMENT", "RETURN"]
 _ROLE2ID = {r: i for i, r in enumerate(_ROLES)}
 _GATE_STRENGTH = {
@@ -11,10 +13,13 @@ _GATE_STRENGTH = {
     "IMPORT": 1.2, "STRING": 0.4, "COMMENT": 0.2, "RETURN": 1.4,
 }
 
+_GATE_WEIGHTS = torch.tensor([_GATE_STRENGTH[r] for r in _ROLES], dtype=torch.float32)
+
 class SyntaxRoleVocab:
     ROLES = _ROLES
     ROLE2ID = _ROLE2ID
     GATE_STRENGTH = _GATE_STRENGTH
+    GATE_WEIGHTS = _GATE_WEIGHTS   # shape (NUM_ROLES,) — used to init gate heads
     NUM_ROLES = len(_ROLES)
 
 _TOKEN_RE = re.compile(

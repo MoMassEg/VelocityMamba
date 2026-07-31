@@ -1,0 +1,62 @@
+# SDG Gate Component-Isolation Ablation
+# Matches EXP-06 from the notebook.
+#
+# Variant key: gate_type maps to the GATE_REGISTRY key in models/gates.py
+# aux_lambda: weight of the auxiliary syntax-role classification loss
+# role_dim:   dimension of role embeddings inside the gate head
+
+epochs: 12
+base_lr: 0.0003
+gate_lr_mult: 3.0
+grad_clip: 1.0
+patience: 4
+warmup_frac: 0.10
+ema_decay: 0.995
+T_restart: 4
+
+# Model architecture (kept fixed across all variants)
+d_model: 128
+n_layers: 2
+d_state: 16
+headdim: 32
+expand: 2
+label_smoothing: 0.05
+
+# Ablation sweep: each (aux_lambda, role_dim) pair defines a setting
+settings:
+  - id: S1
+    aux_lambda: 0.05
+    role_dim: 16
+  - id: S4
+    aux_lambda: 0.20
+    role_dim: 32
+
+# Gate variants to test within each setting
+variants:
+  - id: V0-NoGate
+    gate_type: none
+    desc: "no gate"
+  - id: V1-ContentGate
+    gate_type: content_only
+    desc: "dynamic gate from u_t only"
+  - id: V2-StaticRole
+    gate_type: static
+    desc: "static role gate (B4-like)"
+  - id: V3-RoleOnly
+    gate_type: sdg_nod
+    desc: "role embedding, no velocity"
+  - id: V4-VelocityOnly
+    gate_type: velocity_only
+    desc: "velocity only, no role emb in gate"
+  - id: V5-FullSDG-NoAux
+    gate_type: sdg
+    aux_lambda_override: 0.0
+    desc: "full SDG, aux=0"
+  - id: V6-FullSDG
+    gate_type: sdg
+    desc: "full SDG (proposed)"
+  - id: V7-FrozenEmb
+    gate_type: frozen_emb
+    desc: "full SDG, frozen role embeddings"
+
+seeds: [7, 42, 123]
