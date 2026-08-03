@@ -16,6 +16,7 @@ from .baselines import (
     LSTMLanguageModel,
     GRULanguageModel,
     SmallTransformerLM,
+    RWKVLanguageModel,
 )
 
 __all__ = [
@@ -33,4 +34,5 @@ __all__ = [
     "LSTMLanguageModel",
     "GRULanguageModel",
     "SmallTransformerLM",
+    "RWKVLanguageModel",
 ]

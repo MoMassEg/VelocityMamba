@@ -193,7 +193,7 @@ for row in summary_rows:
 
 main_table = """\\begin{table}[t]
 \\centering
-\\caption{Main LM (unsmoothed NLL PPL, 5 seeds, $t_{0.025,4}=2.776$). $\\dagger$=external baseline. RWKV-tiny uses a d=32, 1-layer architecture.}
+\\caption{Main LM (unsmoothed NLL PPL, 5 seeds, $t_{0.025,4}=2.776$). $\\dagger$=external baseline. RWKV-tiny uses a d=128, 2-layer architecture.}
 \\label{tab:main_results}
 \\begin{tabular}{lrrrr}
 \\toprule

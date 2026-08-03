@@ -152,3 +152,52 @@ class TestSyntaxGatedMamba3LM:
         n_nogate = sum(p.numel() for p in m_nogate.parameters())
         n_sdg    = sum(p.numel() for p in m_sdg.parameters())
         assert n_sdg > n_nogate, "SDG model should have more parameters than NoGate"
+
+
+class TestBaselineModelsForward:
+    """CPU smoke-tests for all baseline models: LSTM, GRU, Transformer, RWKV."""
+    VOCAB_SIZE = 50
+    B, L = 2, 8
+
+    def _ids(self):
+        return torch.randint(1, self.VOCAB_SIZE, (self.B, self.L))
+
+    def test_lstm_forward_shape(self):
+        from models.baselines import LSTMLanguageModel
+        model = LSTMLanguageModel(self.VOCAB_SIZE, d_model=16, n_layers=2, dropout=0.0)
+        out = model(self._ids(), role_labels=torch.zeros(self.B, self.L, dtype=torch.long))
+        assert out["logits"].shape == (self.B, self.L, self.VOCAB_SIZE)
+        assert "lm_loss" in out
+
+    def test_gru_forward_shape(self):
+        from models.baselines import GRULanguageModel
+        model = GRULanguageModel(self.VOCAB_SIZE, d_model=16, n_layers=2, dropout=0.0)
+        out = model(self._ids(), role_labels=torch.zeros(self.B, self.L, dtype=torch.long))
+        assert out["logits"].shape == (self.B, self.L, self.VOCAB_SIZE)
+        assert "lm_loss" in out
+
+    def test_transformer_forward_shape(self):
+        from models.baselines import SmallTransformerLM
+        model = SmallTransformerLM(self.VOCAB_SIZE, d_model=16, n_layers=2, nheads=2, dropout=0.0)
+        out = model(self._ids(), role_labels=torch.zeros(self.B, self.L, dtype=torch.long))
+        assert out["logits"].shape == (self.B, self.L, self.VOCAB_SIZE)
+        assert "lm_loss" in out
+
+    def test_rwkv_forward_shape(self):
+        from models.baselines import RWKVLanguageModel
+        model = RWKVLanguageModel(self.VOCAB_SIZE, d_model=16, n_layers=2, dropout=0.0)
+        out = model(self._ids(), role_labels=torch.zeros(self.B, self.L, dtype=torch.long))
+        assert out["logits"].shape == (self.B, self.L, self.VOCAB_SIZE)
+        assert "lm_loss" in out
+
+    def test_rwkv_loss_is_positive(self):
+        from models.baselines import RWKVLanguageModel
+        model = RWKVLanguageModel(self.VOCAB_SIZE, d_model=16, n_layers=2, dropout=0.0)
+        out = model(self._ids(), role_labels=torch.zeros(self.B, self.L, dtype=torch.long))
+        assert out["lm_loss"].item() > 0.0
+
+    def test_rwkv_param_count(self):
+        from models.baselines import RWKVLanguageModel
+        model = RWKVLanguageModel(self.VOCAB_SIZE, d_model=16, n_layers=2)
+        n = sum(p.numel() for p in model.parameters() if p.requires_grad)
+        assert n > 0

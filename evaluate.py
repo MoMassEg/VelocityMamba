@@ -12,7 +12,7 @@ Metrics reported:
 Usage:
     python evaluate.py                                       # default config + latest checkpoint
     python evaluate.py --config configs/best.yaml \\
-                       --checkpoint results/checkpoints/VelocityMamba-best/seed42_best.pt
+                       --checkpoint results/checkpoints/VelocityMamba-tuned/seed42_best.pt
     python evaluate.py --model lstm --checkpoint results/checkpoints/LSTM/seed42_best.pt
 """
 

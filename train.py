@@ -5,7 +5,7 @@ Main training script for VelocityMamba and all baseline models.
 
 Usage:
     python train.py                                   # VelocityMamba-default, seed 42
-    python train.py --config configs/best.yaml        # VelocityMamba-best
+    python train.py --config configs/best.yaml        # VelocityMamba-tuned
     python train.py --seed 7 --seeds 7 42 123         # multi-seed sweep
     python train.py --model lstm                      # train LSTM baseline
 
@@ -38,7 +38,7 @@ from data.mbpp import (
     tokenize_python, assign_syntax_roles, snippet_level_split,
 )
 from models.mamba_block import SyntaxGatedMamba3LM
-from models.baselines import LSTMLanguageModel, GRULanguageModel, SmallTransformerLM
+from models.baselines import LSTMLanguageModel, GRULanguageModel, SmallTransformerLM, RWKVLanguageModel
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 AMP_ENABLED = (DEVICE == "cuda")
@@ -479,8 +479,8 @@ def build_model_catalogue(vocab_size: int):
     CFG_BEST    = dict(**BASE_ARCH, aux_lambda=0.20, role_dim=32)
     TR_MAIN     = dict(epochs=20, base_lr=3e-4, gate_lr_mult=3.0, grad_clip=1.0,
                        patience=7, warmup_frac=0.10, ema_decay=0.995, T_restart=5)
-    TR_BASE     = dict(epochs=15, base_lr=3e-4, gate_lr_mult=1.0, grad_clip=1.0,
-                       patience=5, warmup_frac=0.10, ema_decay=0.995, T_restart=6)
+    TR_BASE     = dict(epochs=20, base_lr=3e-4, gate_lr_mult=1.0, grad_clip=1.0,
+                       patience=7, warmup_frac=0.10, ema_decay=0.995, T_restart=5)
 
     return [
         ("B1-NoGate",            "none",    SyntaxGatedMamba3LM, CFG_DEFAULT, TR_BASE,  "EXP-01"),
@@ -488,10 +488,11 @@ def build_model_catalogue(vocab_size: int):
         ("B3-Fixed",             "fixed",   SyntaxGatedMamba3LM, CFG_DEFAULT, TR_BASE,  "EXP-01"),
         ("B4-Static",            "static",  SyntaxGatedMamba3LM, CFG_DEFAULT, TR_BASE,  "EXP-01"),
         ("VelocityMamba-default","sdg",     SyntaxGatedMamba3LM, CFG_DEFAULT, TR_MAIN,  "EXP-05"),
-        ("VelocityMamba-best",   "sdg",     SyntaxGatedMamba3LM, CFG_BEST,    TR_MAIN,  "EXP-05"),
+        ("VelocityMamba-tuned",   "sdg",     SyntaxGatedMamba3LM, CFG_BEST,    TR_MAIN,  "EXP-05"),
         ("LSTM",      None, LSTMLanguageModel,  dict(vocab_size=vocab_size, d_model=140, n_layers=2, dropout=0.1), TR_BASE, "EXP-04"),
         ("GRU",       None, GRULanguageModel,   dict(vocab_size=vocab_size, d_model=140, n_layers=2, dropout=0.1), TR_BASE, "EXP-04"),
         ("Transformer", None, SmallTransformerLM, dict(vocab_size=vocab_size, d_model=96, n_layers=2, nheads=4, dropout=0.1), TR_BASE, "EXP-04"),
+        ("RWKV-tiny", None, RWKVLanguageModel,  dict(vocab_size=vocab_size, d_model=128, n_layers=2, dropout=0.1), TR_BASE, "EXP-04"),
     ]
 
 

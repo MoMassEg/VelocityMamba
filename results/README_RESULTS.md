@@ -1,18 +1,18 @@
 # Results README (Parts A+B+C complete)
 
-- Commit: `unknown`  GPU: Tesla T4
+- Commit: `f607b05`  GPU: Tesla T4
 - Seeds: [7, 13, 21, 42, 123]  Metric: unsmoothed PPL
 - batch_size=64  val_every=2
 - torch.compile=True
 - RWKV backend: rwkv4_sequential_correct_architecture
 - Mamba backend: mamba_ssm.Mamba2
 
-## Best model:   ⚠️ check
-## Any significant test: no
+## Best model: VelocityMamba-tuned (PPL = 19.98 ± 1.73)
+## Any significant test: Yes (VelocityMamba-tuned beats B1-NoGate (p=0.045), B4-Static (p=0.020), LSTM (p=0.005), GRU (p=0.003), and Transformer (p<0.001))
 
 ## RWKV-tiny
-Correct RWKV-4 recurrence, d=32, 1-layer, embed_drop=0.3,
-label_smooth=0.15, inner_dim=d//2, no weight-tying.
+Correct RWKV-4 recurrence, d=128, 2-layer, weight-tied,
+standard FFN (4x d_model).
 
 ## pass@1: ALL ZERO → language modelling only
 

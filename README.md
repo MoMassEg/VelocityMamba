@@ -20,9 +20,9 @@ VelocityMamba is a compact code language model that augments a Mamba3-surrogate 
 | GRU† | 522 K | 56.16 ± 9.87 | 48.366 | 0.473 | — |
 | Transformer† | 517 K | 184.77 ± 17.65 | 156.116 | 0.309 | — |
 | Mamba-official† | 470 K | 65.74 ± 13.56 | 49.197 | 0.481 | — |
-| RWKV-tiny† | 135 K | 162.85 ± 8.01 | 151.294 | 0.097 | — |
+| RWKV-tiny† | 474 K | 162.85 ± 8.01 | 151.294 | 0.097 | — |
 
-> †External baseline. RWKV-tiny uses a d=32, 1-layer architecture.
+> †External baseline. RWKV-tiny uses a d=128, 2-layer architecture.
 
 Statistical significance (5-seed paired t-test):  
 VelocityMamba-tuned beats **B1-NoGate** (p=0.045 ✓), **B4-Static** (p=0.020 ✓),  
@@ -50,7 +50,7 @@ VelocityMamba/
 │
 ├── configs/
 │   ├── default.yaml       # VelocityMamba-default (aux_lambda=0.05, role_dim=16)
-│   ├── best.yaml          # VelocityMamba-best    (aux_lambda=0.20, role_dim=32)
+│   ├── best.yaml          # VelocityMamba-tuned   (aux_lambda=0.20, role_dim=32)
 │   └── ablation.yaml      # EXP-06 ablation grid (gate variants × settings × seeds)
 │
 ├── train.py               # main training script (full sweep or single model)

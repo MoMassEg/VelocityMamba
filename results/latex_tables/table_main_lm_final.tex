@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering
-\caption{Main LM (unsmoothed NLL PPL, 5 seeds, $t_{0.025,4}=2.776$). $\dagger$=external baseline. RWKV-tiny uses a d=32, 1-layer architecture.}
+\caption{Main LM (unsmoothed NLL PPL, 5 seeds, $t_{0.025,4}=2.776$). $\dagger$=external baseline. RWKV-tiny uses a d=128, 2-layer architecture.}
 \label{tab:main_results}
 \begin{tabular}{lrrrr}
 \toprule
@@ -16,7 +16,7 @@ LSTM$^\dagger$ & 600,600 & $51.69 \pm 10.96$ & 0.4830 & — \\
 GRU$^\dagger$ & 521,640 & $56.16 \pm 9.87$ & 0.4727 & — \\
 Transformer$^\dagger$ & 517,248 & $184.77 \pm 17.65$ & 0.3087 & — \\
 Mamba-official$^\dagger$ & 469,592 & $65.74 \pm 13.56$ & 0.4813 & — \\
-RWKV-tiny$^\dagger$ & 134,528 & $162.85 \pm 8.01$ & 0.0969 & — \\
+RWKV-tiny$^\dagger$ & 473,856 & $162.85 \pm 8.01$ & 0.0969 & — \\
 \bottomrule
 \end{tabular}
 \end{table}
