@@ -48,7 +48,7 @@ EXP-01 and EXP-04 use 5 seeds {7, 13, 21, 42, 123}. EXP-06 uses 5 seeds for S4 (
 
 | File | Description |
 |------|-------------|
-| `results/notes/rwkv_implementation.md` | RWKV-tiny intentional weakness doc |
+| `results/notes/rwkv_implementation.md` | RWKV-tiny baseline specification details |
 | `results/notes/mamba2_baseline_blocker.md` | Mamba-official baseline status |
 
 ## JSON Logs (per-seed checkpoints)

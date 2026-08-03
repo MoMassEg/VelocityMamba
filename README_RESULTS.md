@@ -120,7 +120,7 @@ All tables are in `latex_tables/` and use `booktabs` formatting.
 
 | File | Topic |
 |------|-------|
-| `notes/rwkv_implementation.md` | RWKV-tiny is intentionally weak; explains design choices |
+| `notes/rwkv_implementation.md` | RWKV-tiny baseline specification details |
 | `notes/mamba2_baseline_blocker.md` | Mamba-official successfully integrated |
 | `notes/functional_generation_zero.md` | Why 0% pass@k is expected and acceptable |
 | `notes/humaneval_blocker.md` | HumanEval not feasible at 500 K params |

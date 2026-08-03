@@ -9,4 +9,4 @@ LSTM,20,7,32,64,AdamW,0.0003,CosineAnnealing,fair comparison baseline
 GRU,20,7,32,64,AdamW,0.0003,CosineAnnealing,fair comparison baseline
 Transformer,20,7,32,64,AdamW,0.0003,CosineAnnealing,fair comparison baseline
 Mamba-official,20,7,32,64,AdamW,0.0003,CosineAnnealing,fair comparison baseline
-RWKV-tiny,20,7,32,64,AdamW,0.0003,CosineAnnealing,fair comparison baseline (d=32; intentionally weak)
+RWKV-tiny,20,7,32,64,AdamW,0.0003,CosineAnnealing,fair comparison baseline (d=32, 1-layer)

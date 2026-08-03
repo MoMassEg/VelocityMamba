@@ -22,7 +22,7 @@ VelocityMamba is a compact code language model that augments a Mamba3-surrogate 
 | Mamba-official† | 470 K | 65.74 ± 13.56 | 49.197 | 0.481 | — |
 | RWKV-tiny† | 135 K | 162.85 ± 8.01 | 151.294 | 0.097 | — |
 
-> †External baseline. RWKV-tiny is intentionally under-powered (d=32, 1-layer).
+> †External baseline. RWKV-tiny uses a d=32, 1-layer architecture.
 
 Statistical significance (5-seed paired t-test):  
 VelocityMamba-tuned beats **B1-NoGate** (p=0.045 ✓), **B4-Static** (p=0.020 ✓),  
