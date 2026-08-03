@@ -1,0 +1,10 @@
+variant_id,variant_name,n_seeds,ppl_mean,ppl_std,ppl_best,val_acc_mean,role_acc_mean,setting
+V0-NoGate,No Gate (baseline),5,43.417,2.515,40.661,0.385,0.0,S4
+V1-ContentGate,Content Gate only,5,42.802,2.328,40.061,0.374,0.0,S4
+V2-StaticRole,Static Role Gate,5,43.506,2.764,41.130,0.380,0.224,S4
+V3-RoleOnly,Role Embedding only,5,39.136,2.711,36.124,0.378,0.561,S4
+V4-VelocityOnly,Velocity only,5,43.056,2.481,40.976,0.370,0.058,S4
+V5-FullSDG-NoAux,Full SDG no Aux,5,37.449,2.612,34.388,0.390,0.106,S4
+V6-FullSDG,Full SDG (proposed),5,37.211,2.311,34.409,0.390,0.583,S4
+V7-FrozenEmb,Frozen Role Emb,5,37.209,2.302,34.421,0.390,0.583,S4
+V8-ShuffledRoles,Shuffled Roles (control),5,43.301,3.432,39.126,0.371,0.057,S4

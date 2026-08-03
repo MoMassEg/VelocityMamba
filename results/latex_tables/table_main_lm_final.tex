@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Main LM (unsmoothed NLL PPL, 5 seeds, $t_{0.025,4}=2.776$). $\dagger$=external baseline. RWKV-tiny is intentionally under-powered (d=32, 1-layer).}
+\label{tab:main_results}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Params & Val PPL$\downarrow$ & Val Acc & Role Acc \\
+\midrule
+B1-NoGate & 473,314 & $21.98 \pm 1.61$ & 0.4510 & — \\
+B2-Uniform & 482,196 & $22.59 \pm 1.67$ & 0.4448 & 0.5801 \\
+B3-Fixed & 482,196 & $22.56 \pm 1.70$ & 0.4455 & 0.5801 \\
+B4-Static & 482,214 & $22.52 \pm 1.75$ & 0.4462 & 0.5801 \\
+VelocityMamba-default & 523,542 & $20.17 \pm 1.38$ & 0.4551 & 0.5947 \\
+\textbf{VelocityMamba-tuned} & 539,542 & \textbf{19.98 $\pm$ 1.73} & \textbf{0.4594} & \textbf{0.6140} \\
+LSTM$^\dagger$ & 600,600 & $51.69 \pm 10.96$ & 0.4830 & — \\
+GRU$^\dagger$ & 521,640 & $56.16 \pm 9.87$ & 0.4727 & — \\
+Transformer$^\dagger$ & 517,248 & $184.77 \pm 17.65$ & 0.3087 & — \\
+Mamba-official$^\dagger$ & 469,592 & $65.74 \pm 13.56$ & 0.4813 & — \\
+RWKV-tiny$^\dagger$ & 134,528 & $162.85 \pm 8.01$ & 0.0969 & — \\
+\bottomrule
+\end{tabular}
+\end{table}

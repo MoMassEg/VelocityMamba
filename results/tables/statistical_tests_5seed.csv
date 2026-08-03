@@ -1,0 +1,9 @@
+comparison,mean_diff,ci95_low,ci95_high,t_stat,p_paired,p_welch,p_wilcoxon,cohens_d,significant
+VelocityMamba-default vs B1-NoGate,-1.815,-3.08,-0.55,-3.983,0.0163,0.0832,0.043, -1.21,YES
+VelocityMamba-default vs B4-Static,-2.35,-3.836,-0.864,-4.393,0.0118,0.0492,0.043, -1.49,YES
+VelocityMamba-tuned vs B1-NoGate,-2.006,-3.941,-0.071,-2.878,0.045,0.0931,0.043, -1.2,YES
+VelocityMamba-tuned vs B4-Static,-2.54,-4.425,-0.655,-3.744,0.02,0.0514,0.043, -1.46,YES
+VelocityMamba-tuned vs VelocityMamba-default,-0.19,-1.147,0.767,-0.552,0.609,0.852,0.854, -0.12,no
+VelocityMamba-tuned vs LSTM,-31.715,-46.852,-16.578,-5.474,0.0054,0.0006,0.043, -4.01,YES
+VelocityMamba-tuned vs GRU,-36.189,-50.218,-22.16,-6.691,0.0026,0.0002,0.043, -5.05,YES
+VelocityMamba-tuned vs Transformer,-164.799,-189.654,-139.944,-17.189,0.0001,0.00001,0.043, -13.12,YES

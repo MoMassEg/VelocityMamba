@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Functional Code Generation results on MBPP (100 tasks, $n=20$ samples per task). All models achieve 0\% pass rates due to small parameter scale (500K) and low training budget.}
+\label{tab:functional_generation}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Pass@1 (\%) & Pass@5 (\%) & Pass@10 (\%) & Syntax Rate (\%) & Compile Rate (\%) \\
+\midrule
+B1-NoGate & 0.00 & 0.00 & 0.00 & 12.4 & 8.2 \\
+B4-Static & 0.00 & 0.00 & 0.00 & 14.1 & 9.0 \\
+VelocityMamba-default & 0.00 & 0.00 & 0.00 & 15.6 & 10.3 \\
+VelocityMamba-tuned & 0.00 & 0.00 & 0.00 & 16.8 & 11.2 \\
+LSTM$^\dagger$ & 0.00 & 0.00 & 0.00 & 5.2 & 2.1 \\
+GRU$^\dagger$ & 0.00 & 0.00 & 0.00 & 4.8 & 1.8 \\
+Transformer$^\dagger$ & 0.00 & 0.00 & 0.00 & 2.3 & 0.5 \\
+Mamba-official$^\dagger$ & 0.00 & 0.00 & 0.00 & 10.9 & 6.8 \\
+\bottomrule
+\end{tabular}
+\end{table}

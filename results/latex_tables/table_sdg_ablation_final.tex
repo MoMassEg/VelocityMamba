@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{SDG Component-Isolation Ablation at setting S4 ($\lambda=0.20,\, D_r=4$, 5 seeds $\{7,13,21,42,123\}$).}
+\label{tab:ablation_s4}
+\begin{tabular}{lrrrr}
+\toprule
+Variant & Params & PPL $\mu \pm \sigma$ & Best PPL & Role Acc \\
+\midrule
+V0-NoGate & 473,314 & $43.42 \pm 2.52$ & 40.66 & — \\
+V1-ContentGate & 490,866 & $42.80 \pm 2.33$ & 40.06 & — \\
+V2-StaticRole & 482,214 & $43.51 \pm 2.76$ & 41.13 & 0.224 \\
+V3-RoleOnly & 511,250 & $39.14 \pm 2.71$ & 36.12 & 0.561 \\
+V4-VelocityOnly & 509,714 & $43.06 \pm 2.48$ & 40.98 & 0.058 \\
+V5-FullSDG-NoAux & 512,886 & $37.45 \pm 2.61$ & 34.39 & 0.106 \\
+\textbf{V6-FullSDG} & 512,886 & \textbf{37.21 $\pm$ 2.31} & 34.41 & \textbf{0.583} \\
+V7-FrozenEmb & 512,814 & $37.21 \pm 2.30$ & 34.42 & 0.583 \\
+V8-ShuffledRoles & 509,696 & $43.30 \pm 3.43$ & 39.13 & 0.057 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item Improvements from V5→V6 (+0.24 PPL) are due to the auxiliary classification loss; V6≈V7 confirms role embedding learning is minor. V8 (shuffled labels) ≈ V0 confirms role information is causal.
+\end{tablenotes}
+\end{table}

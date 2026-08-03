@@ -47,7 +47,7 @@ AMP_DTYPE = torch.bfloat16   # bfloat16 is more stable than float16
 RESULTS_DIR = "results"
 MAIN_CSV = os.path.join(RESULTS_DIR, "tables", "main_lm_results.csv")
 
-SEEDS_PRIMARY = [7, 42, 123]
+SEEDS_PRIMARY = [7, 13, 21, 42, 123]   # 5-seed sweep (reviewer-ready v2)
 
 
 # ── helpers ────────────────────────────────────────────────────────────────────
@@ -58,6 +58,19 @@ def set_seed(s: int):
     np.random.seed(s)
     if DEVICE == "cuda":
         torch.cuda.manual_seed_all(s)
+
+
+def get_git_commit() -> str:
+    """Return the current HEAD short SHA, or 'unknown' if git is unavailable."""
+    try:
+        import subprocess
+        sha = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"],
+            stderr=subprocess.DEVNULL,
+        ).decode().strip()
+        return sha
+    except Exception:
+        return "unknown"
 
 
 def count_params(model: nn.Module) -> int:
@@ -499,7 +512,7 @@ def run_main_sweep(seeds: List[int] = SEEDS_PRIMARY, model_filter: Optional[str]
     if model_filter:
         catalogue = [e for e in catalogue if model_filter.lower() in e[0].lower()]
 
-    CSV_FIELDS = ["exp", "model", "gate", "seed", "params",
+    CSV_FIELDS = ["exp", "model", "gate", "seed", "git_commit", "params",
                   "best_ppl", "final_ppl", "val_acc", "role_acc",
                   "train_tok_s", "best_epoch", "early_stopped", "status"]
     _ensure_csv(MAIN_CSV, CSV_FIELDS)
@@ -550,6 +563,7 @@ def run_main_sweep(seeds: List[int] = SEEDS_PRIMARY, model_filter: Optional[str]
 
                 _append_csv({
                     "exp": exp_tag, "model": label, "gate": gate_type, "seed": seed,
+                    "git_commit": get_git_commit(),
                     "params": n_params, "best_ppl": round(best_ppl, 4),
                     "final_ppl": round(ppl, 4), "val_acc": round(val_acc, 4),
                     "role_acc": round(role_acc, 4), "train_tok_s": round(tps, 1),
@@ -563,6 +577,7 @@ def run_main_sweep(seeds: List[int] = SEEDS_PRIMARY, model_filter: Optional[str]
                 import traceback; traceback.print_exc()
                 _append_csv({
                     "exp": exp_tag, "model": label, "gate": gate_type, "seed": seed,
+                    "git_commit": get_git_commit(),
                     "params": n_params, "best_ppl": "", "final_ppl": "", "val_acc": "",
                     "role_acc": "", "train_tok_s": "", "best_epoch": "",
                     "early_stopped": "", "status": f"failed: {e}",
@@ -594,7 +609,6 @@ def parse_args():
 
 if __name__ == "__main__":
     args = parse_args()
-    global RESULTS_DIR, MAIN_CSV
     RESULTS_DIR = args.output_dir
     MAIN_CSV = os.path.join(RESULTS_DIR, "tables", "main_lm_results.csv")
     run_main_sweep(seeds=args.seeds, model_filter=args.model)

@@ -1,0 +1,12 @@
+model,epochs,patience,batch_size,seq_len,optimizer,lr,scheduler,reason_for_difference
+B1-NoGate,20,7,32,64,AdamW,0.0003,CosineAnnealing,standard baseline
+B2-Uniform,20,7,32,64,AdamW,0.0003,CosineAnnealing,standard baseline
+B3-Fixed,20,7,32,64,AdamW,0.0003,CosineAnnealing,standard baseline
+B4-Static,20,7,32,64,AdamW,0.0003,CosineAnnealing,standard baseline
+VelocityMamba-default,20,7,32,64,AdamW,0.0003,CosineAnnealing,standard proposal (gate lr mult=3.0)
+VelocityMamba-tuned,20,7,32,64,AdamW,0.0003,CosineAnnealing,standard proposal (gate lr mult=3.0)
+LSTM,20,7,32,64,AdamW,0.0003,CosineAnnealing,fair comparison baseline
+GRU,20,7,32,64,AdamW,0.0003,CosineAnnealing,fair comparison baseline
+Transformer,20,7,32,64,AdamW,0.0003,CosineAnnealing,fair comparison baseline
+Mamba-official,20,7,32,64,AdamW,0.0003,CosineAnnealing,fair comparison baseline
+RWKV-tiny,20,7,32,64,AdamW,0.0003,CosineAnnealing,fair comparison baseline (d=32; intentionally weak)

@@ -1,15 +1,15 @@
 # SDG Gate Component-Isolation Ablation
-# Matches EXP-06 from the notebook.
+# Matches EXP-06 from the paper (reviewer-ready v2).
 #
 # Variant key: gate_type maps to the GATE_REGISTRY key in models/gates.py
 # aux_lambda: weight of the auxiliary syntax-role classification loss
 # role_dim:   dimension of role embeddings inside the gate head
 
-epochs: 12
+epochs: 20
 base_lr: 0.0003
 gate_lr_mult: 3.0
 grad_clip: 1.0
-patience: 4
+patience: 5
 warmup_frac: 0.10
 ema_decay: 0.995
 T_restart: 4
@@ -23,13 +23,14 @@ expand: 2
 label_smoothing: 0.05
 
 # Ablation sweep: each (aux_lambda, role_dim) pair defines a setting
+# S4 is the CRITICAL setting reported in the paper (best performing).
 settings:
   - id: S1
     aux_lambda: 0.05
     role_dim: 16
   - id: S4
     aux_lambda: 0.20
-    role_dim: 32
+    role_dim: 4    # D_r=4 as reported in results/tables/sdg_ablation_raw.csv
 
 # Gate variants to test within each setting
 variants:
@@ -58,5 +59,10 @@ variants:
   - id: V7-FrozenEmb
     gate_type: frozen_emb
     desc: "full SDG, frozen role embeddings"
+  - id: V8-ShuffledRoles
+    gate_type: shuffled
+    aux_lambda_override: 0.0
+    desc: "shuffled label negative control"
 
-seeds: [7, 42, 123]
+# 5-seed sweep matching EXP-01 (reviewer fix)
+seeds: [7, 13, 21, 42, 123]

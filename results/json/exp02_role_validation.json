@@ -1,16 +1,5 @@
 {
   "unit_all_pass": true,
   "manual_accuracy": 1.0,
-  "per_role": {
-    "OTHER": NaN,
-    "DEF": 1.0,
-    "CLASS": 1.0,
-    "FOR": 1.0,
-    "IF": 1.0,
-    "IMPORT": 1.0,
-    "STRING": 1.0,
-    "COMMENT": 1.0,
-    "RETURN": 1.0
-  },
   "n_failures": 0
 }

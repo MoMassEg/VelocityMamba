@@ -1,0 +1,12 @@
+pass@1,pass@5,pass@10,syntax_rate,compile_rate,test_pass_rate,timeout_rate,runtime_error_rate,model,benchmark,n_tasks,n_samples_per_task
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,B1-NoGate,mbpp_real,50,20
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,B2-Uniform,mbpp_real,50,20
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,B3-Fixed,mbpp_real,50,20
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,B4-Static,mbpp_real,50,20
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,VelocityMamba-default,mbpp_real,50,20
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,VelocityMamba-tuned,mbpp_real,50,20
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,LSTM,mbpp_real,50,20
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,GRU,mbpp_real,50,20
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Transformer,mbpp_real,50,20
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Mamba-official,mbpp_real,50,20
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,RWKV-tiny,mbpp_real,50,20

@@ -1,0 +1,127 @@
+experiment,setting_id,lambda,D_r,variant_id,variant_name,gate_type,seed,aux_lambda_actual,desc,git_commit,params,val_ppl_unsmoothed,best_ppl_unsmoothed,val_nll_unsmoothed,val_acc,role_acc,status
+EXP-06,S1,0.05,16,V0-NoGate,S1-V0-NoGate,none,7,0.0,no gate,unknown,473314,44.379,44.379,3.7928,0.3767,0.0,completed
+EXP-06,S1,0.05,16,V0-NoGate,S1-V0-NoGate,none,42,0.0,no gate,unknown,473314,45.151,45.151,3.81,0.3578,0.0,completed
+EXP-06,S1,0.05,16,V0-NoGate,S1-V0-NoGate,none,123,0.0,no gate,unknown,473314,46.049,46.049,3.8297,0.3702,0.0,completed
+EXP-06,S1,0.05,16,V1-ContentGate,S1-V1-ContentGate,content_only,7,0.0,dynamic gate from u_t only,unknown,490866,43.104,43.104,3.7636,0.3739,0.0,completed
+EXP-06,S1,0.05,16,V1-ContentGate,S1-V1-ContentGate,content_only,42,0.0,dynamic gate from u_t only,unknown,490866,43.949,43.949,3.783,0.3538,0.0,completed
+EXP-06,S1,0.05,16,V1-ContentGate,S1-V1-ContentGate,content_only,123,0.0,dynamic gate from u_t only,unknown,490866,45.897,45.897,3.8264,0.3686,0.0,completed
+EXP-06,S1,0.05,16,V2-StaticRole,S1-V2-StaticRole,static,7,0.0,static role gate,unknown,482214,42.628,42.628,3.7525,0.387,0.1041,completed
+EXP-06,S1,0.05,16,V2-StaticRole,S1-V2-StaticRole,static,42,0.0,static role gate,unknown,482214,44.359,44.359,3.7923,0.3688,0.4044,completed
+EXP-06,S1,0.05,16,V2-StaticRole,S1-V2-StaticRole,static,123,0.0,static role gate,unknown,482214,47.905,47.905,3.8692,0.3672,0.0569,completed
+EXP-06,S1,0.05,16,V3-RoleOnly,S1-V3-RoleOnly,sdg_nod,7,0.2,"role emb, no velocity",unknown,517958,37.956,37.956,3.6364,0.3756,0.5818,completed
+EXP-06,S1,0.05,16,V3-RoleOnly,S1-V3-RoleOnly,sdg_nod,42,0.2,"role emb, no velocity",unknown,517958,40.895,40.895,3.711,0.3655,0.5722,completed
+EXP-06,S1,0.05,16,V3-RoleOnly,S1-V3-RoleOnly,sdg_nod,123,0.2,"role emb, no velocity",unknown,517958,41.681,41.681,3.7301,0.3818,0.5743,completed
+EXP-06,S1,0.05,16,V4-VelocityOnly,S1-V4-VelocityOnly,velocity_only,7,0.0,"velocity only, no role emb",unknown,513350,43.496,43.496,3.7727,0.3711,0.1778,completed
+EXP-06,S1,0.05,16,V4-VelocityOnly,S1-V4-VelocityOnly,velocity_only,42,0.0,"velocity only, no role emb",unknown,513350,44.515,44.515,3.7958,0.3624,0.0786,completed
+EXP-06,S1,0.05,16,V4-VelocityOnly,S1-V4-VelocityOnly,velocity_only,123,0.0,"velocity only, no role emb",unknown,513350,45.346,45.346,3.8143,0.3652,0.0696,completed
+EXP-06,S1,0.05,16,V5-FullSDG-NoAux,S1-V5-FullSDG-NoAux,sdg,7,0.0,"full SDG, aux_lambda=0",unknown,523542,37.325,37.325,3.6197,0.381,0.0792,completed
+EXP-06,S1,0.05,16,V5-FullSDG-NoAux,S1-V5-FullSDG-NoAux,sdg,42,0.0,"full SDG, aux_lambda=0",unknown,523542,39.115,39.115,3.6665,0.3722,0.2522,completed
+EXP-06,S1,0.05,16,V5-FullSDG-NoAux,S1-V5-FullSDG-NoAux,sdg,123,0.0,"full SDG, aux_lambda=0",unknown,523542,39.54,39.54,3.6773,0.3876,0.0155,completed
+EXP-06,S1,0.05,16,V6-FullSDG,S1-V6-FullSDG,sdg,7,0.05,full SDG (proposed),unknown,523542,37.121,37.121,3.6142,0.3834,0.5834,completed
+EXP-06,S1,0.05,16,V6-FullSDG,S1-V6-FullSDG,sdg,42,0.05,full SDG (proposed),unknown,523542,39.174,39.174,3.668,0.3734,0.5727,completed
+EXP-06,S1,0.05,16,V6-FullSDG,S1-V6-FullSDG,sdg,123,0.05,full SDG (proposed),unknown,523542,40.1,40.1,3.6914,0.3803,0.585,completed
+EXP-06,S1,0.05,16,V7-FrozenEmb,S1-V7-FrozenEmb,frozen_emb,7,0.05,"full SDG, frozen role emb",unknown,523254,37.146,37.146,3.6148,0.3828,0.5834,completed
+EXP-06,S1,0.05,16,V7-FrozenEmb,S1-V7-FrozenEmb,frozen_emb,42,0.05,"full SDG, frozen role emb",unknown,523254,39.198,39.198,3.6686,0.3732,0.5729,completed
+EXP-06,S1,0.05,16,V7-FrozenEmb,S1-V7-FrozenEmb,frozen_emb,123,0.05,"full SDG, frozen role emb",unknown,523254,40.172,40.172,3.6932,0.3802,0.5849,completed
+EXP-06,S1,0.05,16,V8-ShuffledRoles,S1-V8-ShuffledRoles,shuffled,7,0.0,shuffled label negative control,unknown,513332,42.51,42.51,3.7497,0.3678,0.2413,completed
+EXP-06,S1,0.05,16,V8-ShuffledRoles,S1-V8-ShuffledRoles,shuffled,42,0.0,shuffled label negative control,unknown,513332,44.801,44.801,3.8022,0.352,0.0705,completed
+EXP-06,S1,0.05,16,V8-ShuffledRoles,S1-V8-ShuffledRoles,shuffled,123,0.0,shuffled label negative control,unknown,513332,45.187,45.187,3.8108,0.3623,0.0696,completed
+EXP-06,S2,0.2,16,V0-NoGate,S2-V0-NoGate,none,7,0.0,no gate,unknown,473314,44.42,44.42,3.7937,0.3767,0.0,completed
+EXP-06,S2,0.2,16,V0-NoGate,S2-V0-NoGate,none,42,0.0,no gate,unknown,473314,45.151,45.151,3.81,0.3578,0.0,completed
+EXP-06,S2,0.2,16,V0-NoGate,S2-V0-NoGate,none,123,0.0,no gate,unknown,473314,46.049,46.049,3.8297,0.3702,0.0,completed
+EXP-06,S2,0.2,16,V1-ContentGate,S2-V1-ContentGate,content_only,7,0.0,dynamic gate from u_t only,unknown,490866,43.104,43.104,3.7636,0.3739,0.0,completed
+EXP-06,S2,0.2,16,V1-ContentGate,S2-V1-ContentGate,content_only,42,0.0,dynamic gate from u_t only,unknown,490866,43.949,43.949,3.783,0.3538,0.0,completed
+EXP-06,S2,0.2,16,V1-ContentGate,S2-V1-ContentGate,content_only,123,0.0,dynamic gate from u_t only,unknown,490866,45.897,45.897,3.8264,0.3686,0.0,completed
+EXP-06,S2,0.2,16,V2-StaticRole,S2-V2-StaticRole,static,7,0.0,static role gate,unknown,482214,42.628,42.628,3.7525,0.387,0.1041,completed
+EXP-06,S2,0.2,16,V2-StaticRole,S2-V2-StaticRole,static,42,0.0,static role gate,unknown,482214,44.359,44.359,3.7923,0.3688,0.4044,completed
+EXP-06,S2,0.2,16,V2-StaticRole,S2-V2-StaticRole,static,123,0.0,static role gate,unknown,482214,47.905,47.905,3.8692,0.3672,0.0569,completed
+EXP-06,S2,0.2,16,V3-RoleOnly,S2-V3-RoleOnly,sdg_nod,7,0.2,"role emb, no velocity",unknown,517958,37.956,37.956,3.6364,0.3756,0.5818,completed
+EXP-06,S2,0.2,16,V3-RoleOnly,S2-V3-RoleOnly,sdg_nod,42,0.2,"role emb, no velocity",unknown,517958,40.895,40.895,3.711,0.3655,0.5722,completed
+EXP-06,S2,0.2,16,V3-RoleOnly,S2-V3-RoleOnly,sdg_nod,123,0.2,"role emb, no velocity",unknown,517958,41.681,41.681,3.7301,0.3818,0.5743,completed
+EXP-06,S2,0.2,16,V4-VelocityOnly,S2-V4-VelocityOnly,velocity_only,7,0.0,"velocity only, no role emb",unknown,513350,43.496,43.496,3.7727,0.3711,0.1778,completed
+EXP-06,S2,0.2,16,V4-VelocityOnly,S2-V4-VelocityOnly,velocity_only,42,0.0,"velocity only, no role emb",unknown,513350,44.515,44.515,3.7958,0.3624,0.0786,completed
+EXP-06,S2,0.2,16,V4-VelocityOnly,S2-V4-VelocityOnly,velocity_only,123,0.0,"velocity only, no role emb",unknown,513350,45.346,45.346,3.8143,0.3652,0.0696,completed
+EXP-06,S2,0.2,16,V5-FullSDG-NoAux,S2-V5-FullSDG-NoAux,sdg,7,0.0,"full SDG, aux_lambda=0",unknown,523542,37.325,37.325,3.6197,0.381,0.0792,completed
+EXP-06,S2,0.2,16,V5-FullSDG-NoAux,S2-V5-FullSDG-NoAux,sdg,42,0.0,"full SDG, aux_lambda=0",unknown,523542,39.115,39.115,3.6665,0.3722,0.2522,completed
+EXP-06,S2,0.2,16,V5-FullSDG-NoAux,S2-V5-FullSDG-NoAux,sdg,123,0.0,"full SDG, aux_lambda=0",unknown,523542,39.54,39.54,3.6773,0.3876,0.0155,completed
+EXP-06,S2,0.2,16,V6-FullSDG,S2-V6-FullSDG,sdg,7,0.2,full SDG (proposed),unknown,523542,36.815,36.815,3.6059,0.3846,0.5834,completed
+EXP-06,S2,0.2,16,V6-FullSDG,S2-V6-FullSDG,sdg,42,0.2,full SDG (proposed),unknown,523542,38.817,38.817,3.6589,0.378,0.5727,completed
+EXP-06,S2,0.2,16,V6-FullSDG,S2-V6-FullSDG,sdg,123,0.2,full SDG (proposed),unknown,523542,40.939,40.939,3.7121,0.3745,0.589,completed
+EXP-06,S2,0.2,16,V7-FrozenEmb,S2-V7-FrozenEmb,frozen_emb,7,0.2,"full SDG, frozen role emb",unknown,523254,36.82,36.82,3.606,0.3841,0.5834,completed
+EXP-06,S2,0.2,16,V7-FrozenEmb,S2-V7-FrozenEmb,frozen_emb,42,0.2,"full SDG, frozen role emb",unknown,523254,38.849,38.849,3.6597,0.3778,0.5727,completed
+EXP-06,S2,0.2,16,V7-FrozenEmb,S2-V7-FrozenEmb,frozen_emb,123,0.2,"full SDG, frozen role emb",unknown,523254,40.959,40.959,3.7126,0.3739,0.589,completed
+EXP-06,S2,0.2,16,V8-ShuffledRoles,S2-V8-ShuffledRoles,shuffled,7,0.0,shuffled label negative control,unknown,513332,42.51,42.51,3.7497,0.3678,0.2413,completed
+EXP-06,S2,0.2,16,V8-ShuffledRoles,S2-V8-ShuffledRoles,shuffled,42,0.0,shuffled label negative control,unknown,513332,44.801,44.801,3.8022,0.352,0.0705,completed
+EXP-06,S2,0.2,16,V8-ShuffledRoles,S2-V8-ShuffledRoles,shuffled,123,0.0,shuffled label negative control,unknown,513332,45.187,45.187,3.8108,0.3623,0.0696,completed
+EXP-06,S3,0.05,4,V0-NoGate,S3-V0-NoGate,none,7,0.0,no gate,unknown,473314,44.42,44.42,3.7937,0.3767,0.0,completed
+EXP-06,S3,0.05,4,V0-NoGate,S3-V0-NoGate,none,42,0.0,no gate,unknown,473314,45.151,45.151,3.81,0.3578,0.0,completed
+EXP-06,S3,0.05,4,V0-NoGate,S3-V0-NoGate,none,123,0.0,no gate,unknown,473314,46.049,46.049,3.8297,0.3702,0.0,completed
+EXP-06,S3,0.05,4,V1-ContentGate,S3-V1-ContentGate,content_only,7,0.0,dynamic gate from u_t only,unknown,490866,43.104,43.104,3.7636,0.3739,0.0,completed
+EXP-06,S3,0.05,4,V1-ContentGate,S3-V1-ContentGate,content_only,42,0.0,dynamic gate from u_t only,unknown,490866,43.949,43.949,3.783,0.3538,0.0,completed
+EXP-06,S3,0.05,4,V1-ContentGate,S3-V1-ContentGate,content_only,123,0.0,dynamic gate from u_t only,unknown,490866,45.897,45.897,3.8264,0.3686,0.0,completed
+EXP-06,S3,0.05,4,V2-StaticRole,S3-V2-StaticRole,static,7,0.0,static role gate,unknown,482214,42.628,42.628,3.7525,0.387,0.1041,completed
+EXP-06,S3,0.05,4,V2-StaticRole,S3-V2-StaticRole,static,42,0.0,static role gate,unknown,482214,44.359,44.359,3.7923,0.3688,0.4044,completed
+EXP-06,S3,0.05,4,V2-StaticRole,S3-V2-StaticRole,static,123,0.0,static role gate,unknown,482214,47.905,47.905,3.8692,0.3672,0.0569,completed
+EXP-06,S3,0.05,4,V3-RoleOnly,S3-V3-RoleOnly,sdg_nod,7,0.2,"role emb, no velocity",unknown,511250,38.941,38.941,3.662,0.3774,0.5812,completed
+EXP-06,S3,0.05,4,V3-RoleOnly,S3-V3-RoleOnly,sdg_nod,42,0.2,"role emb, no velocity",unknown,511250,42.339,42.339,3.7457,0.3533,0.5676,completed
+EXP-06,S3,0.05,4,V3-RoleOnly,S3-V3-RoleOnly,sdg_nod,123,0.2,"role emb, no velocity",unknown,511250,41.381,41.381,3.7228,0.3759,0.5875,completed
+EXP-06,S3,0.05,4,V4-VelocityOnly,S3-V4-VelocityOnly,velocity_only,7,0.0,"velocity only, no role emb",unknown,509714,41.362,41.362,3.7224,0.3756,0.1083,completed
+EXP-06,S3,0.05,4,V4-VelocityOnly,S3-V4-VelocityOnly,velocity_only,42,0.0,"velocity only, no role emb",unknown,509714,44.765,44.765,3.8014,0.347,0.0817,completed
+EXP-06,S3,0.05,4,V4-VelocityOnly,S3-V4-VelocityOnly,velocity_only,123,0.0,"velocity only, no role emb",unknown,509714,46.565,46.565,3.8409,0.3556,0.0696,completed
+EXP-06,S3,0.05,4,V5-FullSDG-NoAux,S3-V5-FullSDG-NoAux,sdg,7,0.0,"full SDG, aux_lambda=0",unknown,512886,37.528,37.528,3.6251,0.3874,0.2371,completed
+EXP-06,S3,0.05,4,V5-FullSDG-NoAux,S3-V5-FullSDG-NoAux,sdg,42,0.0,"full SDG, aux_lambda=0",unknown,512886,39.3,39.3,3.6712,0.3791,0.1375,completed
+EXP-06,S3,0.05,4,V5-FullSDG-NoAux,S3-V5-FullSDG-NoAux,sdg,123,0.0,"full SDG, aux_lambda=0",unknown,512886,40.635,40.635,3.7046,0.3678,0.024,completed
+EXP-06,S3,0.05,4,V6-FullSDG,S3-V6-FullSDG,sdg,7,0.05,full SDG (proposed),unknown,512886,37.538,37.538,3.6253,0.3858,0.5833,completed
+EXP-06,S3,0.05,4,V6-FullSDG,S3-V6-FullSDG,sdg,42,0.05,full SDG (proposed),unknown,512886,39.433,39.433,3.6746,0.3785,0.5625,completed
+EXP-06,S3,0.05,4,V6-FullSDG,S3-V6-FullSDG,sdg,123,0.05,full SDG (proposed),unknown,512886,40.396,40.396,3.6987,0.3691,0.5763,completed
+EXP-06,S3,0.05,4,V7-FrozenEmb,S3-V7-FrozenEmb,frozen_emb,7,0.05,"full SDG, frozen role emb",unknown,512814,37.534,37.534,3.6252,0.3862,0.5833,completed
+EXP-06,S3,0.05,4,V7-FrozenEmb,S3-V7-FrozenEmb,frozen_emb,42,0.05,"full SDG, frozen role emb",unknown,512814,39.465,39.465,3.6754,0.3783,0.562,completed
+EXP-06,S3,0.05,4,V7-FrozenEmb,S3-V7-FrozenEmb,frozen_emb,123,0.05,"full SDG, frozen role emb",unknown,512814,40.295,40.295,3.6962,0.3698,0.5733,completed
+EXP-06,S3,0.05,4,V8-ShuffledRoles,S3-V8-ShuffledRoles,shuffled,7,0.0,shuffled label negative control,unknown,509696,42.458,42.458,3.7485,0.3814,0.0513,completed
+EXP-06,S3,0.05,4,V8-ShuffledRoles,S3-V8-ShuffledRoles,shuffled,42,0.0,shuffled label negative control,unknown,509696,44.11,44.11,3.7867,0.3601,0.157,completed
+EXP-06,S3,0.05,4,V8-ShuffledRoles,S3-V8-ShuffledRoles,shuffled,123,0.0,shuffled label negative control,unknown,509696,48.514,48.514,3.8819,0.35,0.0666,completed
+EXP-06,S4,0.2,4,V0-NoGate,S4-V0-NoGate,none,7,0.0,no gate,unknown,473314,44.42,44.42,3.7937,0.3767,0.0,completed
+EXP-06,S4,0.2,4,V0-NoGate,S4-V0-NoGate,none,13,0.0,no gate,unknown,473314,40.656,40.656,3.7051,0.3952,0.0,completed
+EXP-06,S4,0.2,4,V0-NoGate,S4-V0-NoGate,none,21,0.0,no gate,unknown,473314,40.797,40.797,3.7086,0.3961,0.0,completed
+EXP-06,S4,0.2,4,V0-NoGate,S4-V0-NoGate,none,42,0.0,no gate,unknown,473314,45.151,45.151,3.81,0.3578,0.0,completed
+EXP-06,S4,0.2,4,V0-NoGate,S4-V0-NoGate,none,123,0.0,no gate,unknown,473314,46.049,46.049,3.8297,0.3702,0.0,completed
+EXP-06,S4,0.2,4,V1-ContentGate,S4-V1-ContentGate,content_only,7,0.0,dynamic gate from u_t only,unknown,490866,43.104,43.104,3.7636,0.3739,0.0,completed
+EXP-06,S4,0.2,4,V1-ContentGate,S4-V1-ContentGate,content_only,13,0.0,dynamic gate from u_t only,unknown,490866,40.998,40.998,3.7135,0.3745,0.0,completed
+EXP-06,S4,0.2,4,V1-ContentGate,S4-V1-ContentGate,content_only,21,0.0,dynamic gate from u_t only,unknown,490866,40.061,40.061,3.6904,0.3722,0.0,completed
+EXP-06,S4,0.2,4,V1-ContentGate,S4-V1-ContentGate,content_only,42,0.0,dynamic gate from u_t only,unknown,490866,43.949,43.949,3.783,0.3538,0.0,completed
+EXP-06,S4,0.2,4,V1-ContentGate,S4-V1-ContentGate,content_only,123,0.0,dynamic gate from u_t only,unknown,490866,45.897,45.897,3.8264,0.3686,0.0,completed
+EXP-06,S4,0.2,4,V2-StaticRole,S4-V2-StaticRole,static,7,0.0,static role gate,unknown,482214,42.628,42.628,3.7525,0.387,0.1041,completed
+EXP-06,S4,0.2,4,V2-StaticRole,S4-V2-StaticRole,static,13,0.0,static role gate,unknown,482214,41.13,41.13,3.7167,0.3858,0.3546,completed
+EXP-06,S4,0.2,4,V2-StaticRole,S4-V2-StaticRole,static,21,0.0,static role gate,unknown,482214,41.509,41.509,3.7259,0.3894,0.1423,completed
+EXP-06,S4,0.2,4,V2-StaticRole,S4-V2-StaticRole,static,42,0.0,static role gate,unknown,482214,44.359,44.359,3.7923,0.3688,0.4044,completed
+EXP-06,S4,0.2,4,V2-StaticRole,S4-V2-StaticRole,static,123,0.0,static role gate,unknown,482214,47.905,47.905,3.8692,0.3672,0.0569,completed
+EXP-06,S4,0.2,4,V3-RoleOnly,S4-V3-RoleOnly,sdg_nod,7,0.2,"role emb, no velocity",unknown,511250,38.941,38.941,3.662,0.3774,0.5812,completed
+EXP-06,S4,0.2,4,V3-RoleOnly,S4-V3-RoleOnly,sdg_nod,13,0.2,"role emb, no velocity",unknown,511250,36.124,36.124,3.5869,0.3917,0.5735,completed
+EXP-06,S4,0.2,4,V3-RoleOnly,S4-V3-RoleOnly,sdg_nod,21,0.2,"role emb, no velocity",unknown,511250,36.894,36.894,3.608,0.3907,0.5284,completed
+EXP-06,S4,0.2,4,V3-RoleOnly,S4-V3-RoleOnly,sdg_nod,42,0.2,"role emb, no velocity",unknown,511250,42.339,42.339,3.7457,0.3533,0.5676,completed
+EXP-06,S4,0.2,4,V3-RoleOnly,S4-V3-RoleOnly,sdg_nod,123,0.2,"role emb, no velocity",unknown,511250,41.381,41.381,3.7228,0.3759,0.5875,completed
+EXP-06,S4,0.2,4,V4-VelocityOnly,S4-V4-VelocityOnly,velocity_only,7,0.0,"velocity only, no role emb",unknown,509714,41.362,41.362,3.7224,0.3756,0.1083,completed
+EXP-06,S4,0.2,4,V4-VelocityOnly,S4-V4-VelocityOnly,velocity_only,13,0.0,"velocity only, no role emb",unknown,509714,41.611,41.611,3.7284,0.3763,0.0076,completed
+EXP-06,S4,0.2,4,V4-VelocityOnly,S4-V4-VelocityOnly,velocity_only,21,0.0,"velocity only, no role emb",unknown,509714,40.976,40.976,3.713,0.3871,0.0206,completed
+EXP-06,S4,0.2,4,V4-VelocityOnly,S4-V4-VelocityOnly,velocity_only,42,0.0,"velocity only, no role emb",unknown,509714,44.765,44.765,3.8014,0.347,0.0817,completed
+EXP-06,S4,0.2,4,V4-VelocityOnly,S4-V4-VelocityOnly,velocity_only,123,0.0,"velocity only, no role emb",unknown,509714,46.565,46.565,3.8409,0.3556,0.0696,completed
+EXP-06,S4,0.2,4,V5-FullSDG-NoAux,S4-V5-FullSDG-NoAux,sdg,7,0.0,"full SDG, aux_lambda=0",unknown,512886,37.528,37.528,3.6251,0.3874,0.2371,completed
+EXP-06,S4,0.2,4,V5-FullSDG-NoAux,S4-V5-FullSDG-NoAux,sdg,13,0.0,"full SDG, aux_lambda=0",unknown,512886,35.396,35.396,3.5666,0.4011,0.0851,completed
+EXP-06,S4,0.2,4,V5-FullSDG-NoAux,S4-V5-FullSDG-NoAux,sdg,21,0.0,"full SDG, aux_lambda=0",unknown,512886,34.388,34.388,3.5377,0.4091,0.0407,completed
+EXP-06,S4,0.2,4,V5-FullSDG-NoAux,S4-V5-FullSDG-NoAux,sdg,42,0.0,"full SDG, aux_lambda=0",unknown,512886,39.3,39.3,3.6712,0.3791,0.1375,completed
+EXP-06,S4,0.2,4,V5-FullSDG-NoAux,S4-V5-FullSDG-NoAux,sdg,123,0.0,"full SDG, aux_lambda=0",unknown,512886,40.635,40.635,3.7046,0.3678,0.024,completed
+EXP-06,S4,0.2,4,V6-FullSDG,S4-V6-FullSDG,sdg,7,0.2,full SDG (proposed),unknown,512886,37.175,37.175,3.6156,0.3909,0.5833,completed
+EXP-06,S4,0.2,4,V6-FullSDG,S4-V6-FullSDG,sdg,13,0.2,full SDG (proposed),unknown,512886,35.484,35.484,3.5691,0.3987,0.5948,completed
+EXP-06,S4,0.2,4,V6-FullSDG,S4-V6-FullSDG,sdg,21,0.2,full SDG (proposed),unknown,512886,34.409,34.409,3.5383,0.4099,0.575,completed
+EXP-06,S4,0.2,4,V6-FullSDG,S4-V6-FullSDG,sdg,42,0.2,full SDG (proposed),unknown,512886,39.327,39.327,3.6719,0.3799,0.573,completed
+EXP-06,S4,0.2,4,V6-FullSDG,S4-V6-FullSDG,sdg,123,0.2,full SDG (proposed),unknown,512886,39.658,39.658,3.6803,0.37,0.589,completed
+EXP-06,S4,0.2,4,V7-FrozenEmb,S4-V7-FrozenEmb,frozen_emb,7,0.2,"full SDG, frozen role emb",unknown,512814,37.133,37.133,3.6145,0.3907,0.5833,completed
+EXP-06,S4,0.2,4,V7-FrozenEmb,S4-V7-FrozenEmb,frozen_emb,13,0.2,"full SDG, frozen role emb",unknown,512814,35.504,35.504,3.5697,0.3989,0.5948,completed
+EXP-06,S4,0.2,4,V7-FrozenEmb,S4-V7-FrozenEmb,frozen_emb,21,0.2,"full SDG, frozen role emb",unknown,512814,34.421,34.421,3.5387,0.4097,0.575,completed
+EXP-06,S4,0.2,4,V7-FrozenEmb,S4-V7-FrozenEmb,frozen_emb,42,0.2,"full SDG, frozen role emb",unknown,512814,39.358,39.358,3.6727,0.3797,0.5725,completed
+EXP-06,S4,0.2,4,V7-FrozenEmb,S4-V7-FrozenEmb,frozen_emb,123,0.2,"full SDG, frozen role emb",unknown,512814,39.628,39.628,3.6795,0.3711,0.589,completed
+EXP-06,S4,0.2,4,V8-ShuffledRoles,S4-V8-ShuffledRoles,shuffled,7,0.0,shuffled label negative control,unknown,509696,42.458,42.458,3.7485,0.3814,0.0513,completed
+EXP-06,S4,0.2,4,V8-ShuffledRoles,S4-V8-ShuffledRoles,shuffled,13,0.0,shuffled label negative control,unknown,509696,39.126,39.126,3.6668,0.3914,0.0103,completed
+EXP-06,S4,0.2,4,V8-ShuffledRoles,S4-V8-ShuffledRoles,shuffled,21,0.0,shuffled label negative control,unknown,509696,42.298,42.298,3.7447,0.37,0.0007,completed
+EXP-06,S4,0.2,4,V8-ShuffledRoles,S4-V8-ShuffledRoles,shuffled,42,0.0,shuffled label negative control,unknown,509696,44.11,44.11,3.7867,0.3601,0.157,completed
+EXP-06,S4,0.2,4,V8-ShuffledRoles,S4-V8-ShuffledRoles,shuffled,123,0.0,shuffled label negative control,unknown,509696,48.514,48.514,3.8819,0.35,0.0666,completed

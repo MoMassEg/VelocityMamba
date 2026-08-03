@@ -1,11 +1,11 @@
-test_name,status,checks
-def_return,PASS,"[('def', 'DEF'), ('return', 'RETURN')]"
-class_init,PASS,"[('class', 'CLASS'), ('def', 'DEF')]"
-for_loop,PASS,"[('for', 'FOR')]"
-if_else,PASS,"[('if', 'IF'), ('return', 'RETURN')]"
-import_from,PASS,"[('import', 'IMPORT'), ('from', 'IMPORT')]"
-string_literal,PASS,"[('""hello""', 'STRING')]"
-comment,PASS,"[('# this is a comment', 'COMMENT')]"
-syntax_error_fallback,PASS,[]
-mixed_structural,PASS,"[('import', 'IMPORT'), ('def', 'DEF'), ('for', 'FOR'), ('if', 'IF'), ('return', 'RETURN')]"
-blank_lines,PASS,"[('def', 'DEF'), ('if', 'IF'), ('return', 'RETURN')]"
+test_name,status
+def_return,PASS
+class_init,PASS
+for_loop,PASS
+if_else,PASS
+import_from,PASS
+string_literal,PASS
+comment,PASS
+syntax_error_fallback,PASS
+mixed_structural,PASS
+blank_lines,PASS

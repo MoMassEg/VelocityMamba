@@ -1,5 +1,5 @@
 {
-  "date_time": "2026-07-31 05:02:42",
+  "date_time": "2026-08-02 11:33:08",
   "python_version": "3.12.13",
   "os": "Linux-6.12.90+-x86_64-with-glibc2.35",
   "torch_version": "2.10.0+cu128",
@@ -7,14 +7,19 @@
   "cuda_version": "12.8",
   "gpu_model": "Tesla T4",
   "gpu_memory_gb": 15.636037632,
-  "gpu_capability": "(7, 5)",
   "numpy_version": "2.0.2",
-  "git_commit": "unknown",
-  "seeds_primary": [
+  "git_commit": "f607b05",
+  "seeds": [
     7,
+    13,
+    21,
     42,
     123
   ],
+  "n_seeds": 5,
+  "run_part": "C",
   "dtype": "torch.bfloat16",
-  "amp_enabled": true
+  "amp_enabled": true,
+  "mamba_ssm_available": true,
+  "torch_compile": true
 }

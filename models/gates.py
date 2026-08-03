@@ -92,10 +92,37 @@ class GateHead_NoGate(nn.Module):
         return (torch.ones(B, L, self.nheads, device=h.device, dtype=h.dtype),
                 torch.zeros_like(h), None)
 
+class GateHead_ShuffledRoles(GateHead_SDG_v2):
+    """Negative control: role labels are randomly shuffled at every forward pass.
+    Identical architecture to FullSDG but role signal is noise, proving that
+    any gain in V6 comes from *correct* role information.
+    """
+    def forward(self, h, role_labels=None):
+        B, L, _ = h.shape
+        logits, e_t, _ = self._soft_emb(h)
+        # shuffle along the sequence dimension (per-batch-item)
+        idx = torch.stack([torch.randperm(L, device=h.device) for _ in range(B)], dim=0)
+        e_t_shuffled = e_t[torch.arange(B, device=h.device).unsqueeze(1), idx]
+        ema_prev = torch.zeros(B, 1, self.role_dim, device=h.device, dtype=torch.float32)
+        delta_list = []
+        for t in range(L):
+            et = e_t_shuffled[:, t:t + 1, :]
+            delta_list.append(et - ema_prev.detach())
+            ema_prev = (self.ema_alpha * et + (1 - self.ema_alpha) * ema_prev).detach()
+        delta = torch.cat(delta_list, dim=1)
+        gate_vec = torch.sigmoid(
+            self.gate_proj(
+                torch.cat([h.float(), e_t_shuffled, delta], dim=-1)
+            ).clamp(-10., 10.)
+        )
+        r_syntax = self.syntax_res_norm(self.syntax_res_proj(e_t_shuffled).to(h.dtype))
+        return gate_vec.to(h.dtype), r_syntax, logits
+
 GATE_REGISTRY = {
     "none": GateHead_NoGate,
     "uniform": GateHead_Uniform,
     "fixed": GateHead_Fixed,
     "static": GateHead_Static,
     "sdg": GateHead_SDG_v2,
+    "shuffled": GateHead_ShuffledRoles,
 }

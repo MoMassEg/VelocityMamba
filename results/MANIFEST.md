@@ -1,125 +1,67 @@
 # Results Manifest
 
-Generated: 2026-07-31 14:01:12
+Generated: 2026-08-03 (Reviewer-ready v2 — 5 seeds, fixed metrics)
 
-## Files
+## Summary
 
-- `results/configs/dataset_card.json`
-- `results/environment_report.json`
-- `results/environment_report.md`
-- `results/generations/mbpp/B1-NoGate.jsonl`
-- `results/generations/mbpp/B2-Uniform.jsonl`
-- `results/generations/mbpp/B3-Fixed.jsonl`
-- `results/generations/mbpp/B4-Static.jsonl`
-- `results/generations/mbpp/GRU.jsonl`
-- `results/generations/mbpp/LSTM.jsonl`
-- `results/generations/mbpp/Transformer.jsonl`
-- `results/generations/mbpp/VelocityMamba-best.jsonl`
-- `results/generations/mbpp/VelocityMamba-default.jsonl`
-- `results/json/EXP-01/EXP-01_B1-NoGate_seed123.json`
-- `results/json/EXP-01/EXP-01_B1-NoGate_seed42.json`
-- `results/json/EXP-01/EXP-01_B1-NoGate_seed7.json`
-- `results/json/EXP-01/EXP-01_B2-Uniform_seed123.json`
-- `results/json/EXP-01/EXP-01_B2-Uniform_seed42.json`
-- `results/json/EXP-01/EXP-01_B2-Uniform_seed7.json`
-- `results/json/EXP-01/EXP-01_B3-Fixed_seed123.json`
-- `results/json/EXP-01/EXP-01_B3-Fixed_seed42.json`
-- `results/json/EXP-01/EXP-01_B3-Fixed_seed7.json`
-- `results/json/EXP-01/EXP-01_B4-Static_seed123.json`
-- `results/json/EXP-01/EXP-01_B4-Static_seed42.json`
-- `results/json/EXP-01/EXP-01_B4-Static_seed7.json`
-- `results/json/EXP-01/EXP-01_VelocityMamba-default_seed123.json`
-- `results/json/EXP-01/EXP-01_VelocityMamba-default_seed42.json`
-- `results/json/EXP-01/EXP-01_VelocityMamba-default_seed7.json`
-- `results/json/EXP-04/EXP-04_GRU_seed123.json`
-- `results/json/EXP-04/EXP-04_GRU_seed42.json`
-- `results/json/EXP-04/EXP-04_GRU_seed7.json`
-- `results/json/EXP-04/EXP-04_LSTM_seed123.json`
-- `results/json/EXP-04/EXP-04_LSTM_seed42.json`
-- `results/json/EXP-04/EXP-04_LSTM_seed7.json`
-- `results/json/EXP-04/EXP-04_Transformer_seed123.json`
-- `results/json/EXP-04/EXP-04_Transformer_seed42.json`
-- `results/json/EXP-04/EXP-04_Transformer_seed7.json`
-- `results/json/EXP-05/EXP-05_VelocityMamba-best_seed123.json`
-- `results/json/EXP-05/EXP-05_VelocityMamba-best_seed42.json`
-- `results/json/EXP-05/EXP-05_VelocityMamba-best_seed7.json`
-- `results/json/EXP-06/EXP06_S1-V0-NoGate_seed123.json`
-- `results/json/EXP-06/EXP06_S1-V0-NoGate_seed42.json`
-- `results/json/EXP-06/EXP06_S1-V0-NoGate_seed7.json`
-- `results/json/EXP-06/EXP06_S1-V1-ContentGate_seed123.json`
-- `results/json/EXP-06/EXP06_S1-V1-ContentGate_seed42.json`
-- `results/json/EXP-06/EXP06_S1-V1-ContentGate_seed7.json`
-- `results/json/EXP-06/EXP06_S1-V2-StaticRole_seed123.json`
-- `results/json/EXP-06/EXP06_S1-V2-StaticRole_seed42.json`
-- `results/json/EXP-06/EXP06_S1-V2-StaticRole_seed7.json`
-- `results/json/EXP-06/EXP06_S1-V3-RoleOnly_seed123.json`
-- `results/json/EXP-06/EXP06_S1-V3-RoleOnly_seed42.json`
-- `results/json/EXP-06/EXP06_S1-V3-RoleOnly_seed7.json`
-- `results/json/EXP-06/EXP06_S1-V4-VelocityOnly_seed123.json`
-- `results/json/EXP-06/EXP06_S1-V4-VelocityOnly_seed42.json`
-- `results/json/EXP-06/EXP06_S1-V4-VelocityOnly_seed7.json`
-- `results/json/EXP-06/EXP06_S1-V5-FullSDG-NoAux_seed123.json`
-- `results/json/EXP-06/EXP06_S1-V5-FullSDG-NoAux_seed42.json`
-- `results/json/EXP-06/EXP06_S1-V5-FullSDG-NoAux_seed7.json`
-- `results/json/EXP-06/EXP06_S1-V6-FullSDG_seed123.json`
-- `results/json/EXP-06/EXP06_S1-V6-FullSDG_seed42.json`
-- `results/json/EXP-06/EXP06_S1-V6-FullSDG_seed7.json`
-- `results/json/EXP-06/EXP06_S1-V7-FrozenEmb_seed123.json`
-- `results/json/EXP-06/EXP06_S1-V7-FrozenEmb_seed42.json`
-- `results/json/EXP-06/EXP06_S1-V7-FrozenEmb_seed7.json`
-- `results/json/EXP-06/EXP06_S4-V0-NoGate_seed123.json`
-- `results/json/EXP-06/EXP06_S4-V0-NoGate_seed42.json`
-- `results/json/EXP-06/EXP06_S4-V0-NoGate_seed7.json`
-- `results/json/EXP-06/EXP06_S4-V1-ContentGate_seed123.json`
-- `results/json/EXP-06/EXP06_S4-V1-ContentGate_seed42.json`
-- `results/json/EXP-06/EXP06_S4-V1-ContentGate_seed7.json`
-- `results/json/EXP-06/EXP06_S4-V2-StaticRole_seed123.json`
-- `results/json/EXP-06/EXP06_S4-V2-StaticRole_seed42.json`
-- `results/json/EXP-06/EXP06_S4-V2-StaticRole_seed7.json`
-- `results/json/EXP-06/EXP06_S4-V3-RoleOnly_seed123.json`
-- `results/json/EXP-06/EXP06_S4-V3-RoleOnly_seed42.json`
-- `results/json/EXP-06/EXP06_S4-V3-RoleOnly_seed7.json`
-- `results/json/EXP-06/EXP06_S4-V4-VelocityOnly_seed123.json`
-- `results/json/EXP-06/EXP06_S4-V4-VelocityOnly_seed42.json`
-- `results/json/EXP-06/EXP06_S4-V4-VelocityOnly_seed7.json`
-- `results/json/EXP-06/EXP06_S4-V5-FullSDG-NoAux_seed123.json`
-- `results/json/EXP-06/EXP06_S4-V5-FullSDG-NoAux_seed42.json`
-- `results/json/EXP-06/EXP06_S4-V5-FullSDG-NoAux_seed7.json`
-- `results/json/EXP-06/EXP06_S4-V6-FullSDG_seed123.json`
-- `results/json/EXP-06/EXP06_S4-V6-FullSDG_seed42.json`
-- `results/json/EXP-06/EXP06_S4-V6-FullSDG_seed7.json`
-- `results/json/EXP-06/EXP06_S4-V7-FrozenEmb_seed123.json`
-- `results/json/EXP-06/EXP06_S4-V7-FrozenEmb_seed42.json`
-- `results/json/EXP-06/EXP06_S4-V7-FrozenEmb_seed7.json`
-- `results/json/exp02_role_validation.json`
-- `results/json/exp03_dataset_validation.json`
-- `results/json/exp07_second_dataset.json`
-- `results/json/exp09_humaneval.json`
-- `results/json/exp10_evalplus.json`
-- `results/latex_tables/table_functional_generation.tex`
-- `results/latex_tables/table_main_external_baselines.tex`
-- `results/latex_tables/table_sdg_ablation.tex`
-- `results/latex_tables/table_statistical_tests.tex`
-- `results/pip_freeze.txt`
-- `results/role_labeler/manual_annotation_examples.md`
-- `results/splits/mbpp_train_ids_seed123.json`
-- `results/splits/mbpp_train_ids_seed42.json`
-- `results/splits/mbpp_train_ids_seed7.json`
-- `results/splits/mbpp_val_ids_seed123.json`
-- `results/splits/mbpp_val_ids_seed42.json`
-- `results/splits/mbpp_val_ids_seed7.json`
-- `results/tables/ablation_results.csv`
-- `results/tables/efficiency_results.csv`
-- `results/tables/exp02_unit_tests.csv`
-- `results/tables/exp05_main_revised_results.csv`
-- `results/tables/exp07_second_dataset_results.csv`
-- `results/tables/exp09_humaneval_results.csv`
-- `results/tables/exp10_evalplus_results.csv`
-- `results/tables/exp12_sdg_overhead_decomposition.csv`
-- `results/tables/functional_generation_results.csv`
-- `results/tables/main_lm_results.csv`
-- `results/tables/role_distribution_by_token.csv`
-- `results/tables/role_distribution_by_window.csv`
-- `results/tables/role_labeler_validation.csv`
-- `results/tables/split_leakage_check.csv`
-- `results/tables/statistical_tests.csv`
+This manifest describes the complete results package for the VelocityMamba paper revision.
+All results use unsmoothed NLL perplexity as the primary metric.
+EXP-01 and EXP-04 use 5 seeds {7, 13, 21, 42, 123}. EXP-06 uses 5 seeds for S4 (critical).
+
+## Key Tables
+
+| File | Description |
+|------|-------------|
+| `results/tables/main_lm_results_5seed.csv` | Raw per-seed EXP-01 + EXP-04 results |
+| `results/tables/main_lm_summary_5seed.csv` | 5-seed summary with mean ± std |
+| `results/tables/statistical_tests_5seed.csv` | Paired t-test + Welch + Wilcoxon + Cohen's d |
+| `results/tables/sdg_ablation_raw.csv` | All EXP-06 per-seed ablation rows |
+| `results/tables/sdg_ablation_summary_5seed_S4.csv` | 5-seed summary for critical S4 setting |
+| `results/tables/dataset_filtering_summary.csv` | MBPP dataset filtering pipeline |
+| `results/tables/role_distribution_by_token.csv` | Token-level role frequencies |
+| `results/tables/role_distribution_by_window_fixed.csv` | Window-level role presence (fixed) |
+| `results/tables/efficiency_scaling_final.csv` | Latency / throughput vs seq_len |
+| `results/tables/sdg_overhead_decomposition_final.csv` | SDG gate overhead breakdown |
+| `results/tables/mbpp_functional_passk_real.csv` | Functional pass@k on real MBPP tasks |
+| `results/tables/split_leakage_check.csv` | Train/val data-leakage audit |
+| `results/tables/exp02_unit_tests.csv` | Role labeler unit test results |
+
+## LaTeX Tables
+
+| File | Paper Table |
+|------|-------------|
+| `results/latex_tables/table_main_lm_final.tex` | Table 2 — Main LM comparison |
+| `results/latex_tables/table_sdg_ablation_final.tex` | Table 3 — SDG ablation (S4, 5-seed) |
+| `results/latex_tables/table_statistics_final.tex` | Table 4 — Statistical tests |
+| `results/latex_tables/table_efficiency_final.tex` | Table 5 — Inference efficiency |
+| `results/latex_tables/table_role_distribution_final.tex` | Table 1 — Role distribution |
+| `results/latex_tables/table_functional_generation_final.tex` | Appendix — Functional pass@k |
+
+## Figures
+
+| File | Description |
+|------|-------------|
+| `results/figures/main_lm_barplot.pdf` | Bar chart of main LM results |
+| `results/figures/runtime_vs_length.pdf` | Latency vs sequence length curves |
+
+## Notes
+
+| File | Description |
+|------|-------------|
+| `results/notes/rwkv_implementation.md` | RWKV-tiny intentional weakness doc |
+| `results/notes/mamba2_baseline_blocker.md` | Mamba-official baseline status |
+
+## JSON Logs (per-seed checkpoints)
+
+All EXP-01, EXP-04, EXP-06 per-seed JSON logs are in `results/json/EXP-*/`.
+Seeds: {7, 13, 21, 42, 123} for EXP-01 and EXP-04.
+Seeds: {7, 13, 21, 42, 123} for EXP-06 S4.
+
+## Data Splits
+
+Split files (task IDs) for all 5 seeds are in `results/splits/`.
+
+## Environment
+
+- `results/pip_freeze.txt` — exact package versions
+- `results/environment_report.json` — hardware and Python info

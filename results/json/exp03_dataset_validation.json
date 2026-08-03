@@ -2,6 +2,7 @@
   "n_snippets": 957,
   "n_train": 808,
   "n_val": 149,
-  "leakage_count": 0,
-  "leakage_pass": true
+  "leakage_exact": 0,
+  "leakage_norm": 3,
+  "leakage_pass": false
 }

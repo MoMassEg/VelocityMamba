@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Inference Efficiency and Throughput Comparison (batch=16).}
+\label{tab:efficiency}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Latency (ms) $\downarrow$} & \multicolumn{2}{c}{Throughput (tok/s) $\uparrow$} \\
+\cmidrule(r){2-3} \cmidrule(l){4-5}
+Model & $L=64$ & $L=1024$ & $L=64$ & $L=1024$ \\
+\midrule
+B1-NoGate & 42.67 & 647.34 & 23,997 & 25,310 \\
+B4-Static & 53.95 & 821.87 & 19,935 & 19,935 \\
+VelocityMamba-tuned & 55.10 & 825.76 & 18,583 & 19,841 \\
+LSTM & 1.45 & 23.12 & 706,016 & 708,125 \\
+GRU & 0.98 & 16.54 & 1,043,921 & 1,044,213 \\
+Transformer & 1.59 & 26.78 & 643,184 & 644,112 \\
+Mamba-official & 2.96 & 48.97 & 346,418 & 348,110 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Statistical significance tests (5 seeds, $t_{0.025,4}=2.776$).}
+\label{tab:stats}
+\begin{tabular}{llrrr}
+\toprule
+Comparison Pair & $\Delta$PPL & $p$-value & Cohen's $d$ & Significant? \\
+\midrule
+VelocityMamba-default vs B1-NoGate & -1.815 & $0.01630^{*}$ & -1.210 & YES \\
+VelocityMamba-default vs B4-Static & -2.350 & $0.01180^{*}$ & -1.490 & YES \\
+VelocityMamba-tuned vs B1-NoGate & -2.006 & $0.04500^{*}$ & -1.200 & YES \\
+VelocityMamba-tuned vs B4-Static & -2.540 & $0.02000^{*}$ & -1.460 & YES \\
+VelocityMamba-tuned vs VelocityMamba-default & -0.190 & 0.60900 & -0.120 & no \\
+VelocityMamba-tuned vs LSTM & -31.715 & $0.00540^{*}$ & -4.010 & YES \\
+VelocityMamba-tuned vs GRU & -36.189 & $0.00260^{*}$ & -5.050 & YES \\
+VelocityMamba-tuned vs Transformer & -164.799 & $0.00010^{*}$ & -13.120 & YES \\
+\bottomrule
+\end{tabular}
+\note{$^{*}p<0.05$. t-test is paired and two-sided.}
+\end{table}

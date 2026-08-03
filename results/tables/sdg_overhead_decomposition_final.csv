@@ -1,0 +1,4 @@
+seq_len,t_nogate_ms,t_sdg_ms,t_mamba_ms,t_rwkv_ms,gate_overhead_ms,gate_pct,mamba_backend
+64,42.657,54.952,2.935,26.079,12.295,22.4,mamba_ssm.Mamba2
+256,163.573,208.566,2.91,100.54,44.993,21.6,mamba_ssm.Mamba2
+1024,645.281,823.276,8.477,399.004,177.995,21.6,mamba_ssm.Mamba2

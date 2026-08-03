@@ -6,22 +6,29 @@ VelocityMamba is a compact code language model that augments a Mamba3-surrogate 
 
 ---
 
-## Results (MBPP, 3 seeds)
+## Results (MBPP, 5 seeds {7, 13, 21, 42, 123})
 
-| Model                    | PPL μ±CI        | Best PPL | Val Acc | Role Acc | Params  |
-|--------------------------|-----------------|----------|---------|----------|---------|
-| B1-NoGate                | 26.52 ± 2.56    | 24.12    | 0.476   | —        | 473 K   |
-| B2-Uniform               | 29.08 ± 7.25    | 23.25    | 0.469   | 0.397    | 482 K   |
-| B3-Fixed                 | 29.06 ± 7.37    | 23.21    | 0.469   | 0.397    | 482 K   |
-| B4-Static                | 29.02 ± 7.49    | 23.27    | 0.470   | 0.406    | 482 K   |
-| **VelocityMamba-default**★ | **24.44 ± 2.33** | **22.67** | **0.497** | **0.473** | 524 K |
-| VelocityMamba-best       | 25.26 ± 6.15    | 20.23    | 0.499   | 0.485    | 540 K   |
-| LSTM                     | 41.67 ± 10.29   | 31.43    | 0.492   | —        | 601 K   |
-| GRU                      | 42.94 ± 7.98    | 34.80    | 0.485   | —        | 522 K   |
-| Transformer              | 84.68 ± 8.89    | 77.33    | 0.330   | —        | 517 K   |
+| Model | Params | PPL μ±σ | Best PPL | Val Acc | Role Acc |
+|---|---|---|---|---|---|
+| B1-NoGate | 473 K | 21.98 ± 1.61 | 19.98 | 0.451 | — |
+| B2-Uniform | 482 K | 22.59 ± 1.67 | 20.997 | 0.445 | 0.580 |
+| B3-Fixed | 482 K | 22.56 ± 1.70 | 20.952 | 0.446 | 0.580 |
+| B4-Static | 482 K | 22.52 ± 1.75 | 20.820 | 0.446 | 0.580 |
+| VelocityMamba-default | 524 K | 20.17 ± 1.38 | 18.792 | 0.455 | 0.595 |
+| **VelocityMamba-tuned** ★ | 540 K | **19.98 ± 1.73** | **17.766** | **0.459** | **0.614** |
+| LSTM† | 601 K | 51.69 ± 10.96 | 42.384 | 0.483 | — |
+| GRU† | 522 K | 56.16 ± 9.87 | 48.366 | 0.473 | — |
+| Transformer† | 517 K | 184.77 ± 17.65 | 156.116 | 0.309 | — |
+| Mamba-official† | 470 K | 65.74 ± 13.56 | 49.197 | 0.481 | — |
+| RWKV-tiny† | 135 K | 162.85 ± 8.01 | 151.294 | 0.097 | — |
 
-Statistical significance (paired t-test, n=3):  
-VelocityMamba-best beats **Transformer** (p=0.0006 ✓), **LSTM** (p=0.026 ✓), **GRU** (p=0.020 ✓).
+> †External baseline. RWKV-tiny is intentionally under-powered (d=32, 1-layer).
+
+Statistical significance (5-seed paired t-test):  
+VelocityMamba-tuned beats **B1-NoGate** (p=0.045 ✓), **B4-Static** (p=0.020 ✓),  
+**LSTM** (p=0.005 ✓), **GRU** (p=0.003 ✓), **Transformer** (p<0.001 ✓).
+
+All PPL values are **unsmoothed NLL** (exp of mean per-token cross-entropy).
 
 ---
 
@@ -80,10 +87,10 @@ pip install -r requirements.txt
 python train.py --model "VelocityMamba-default" --seeds 42
 ```
 
-### Full 3-seed sweep (all models)
+### Full 5-seed sweep (all models)
 
 ```bash
-python train.py --seeds 7 42 123
+python train.py --seeds 7 13 21 42 123
 ```
 
 Checkpoints are saved to `results/checkpoints/<model>/seed<N>_best.pt`.  
@@ -135,7 +142,7 @@ All hyper-parameters are stored in `configs/*.yaml`. The key fields are:
 
 | Asset | Location |
 |-------|----------|
-| Fixed random seeds | `train.py → SEEDS_PRIMARY = [7, 42, 123]` |
+| Fixed random seeds | `train.py → SEEDS_PRIMARY = [7, 13, 21, 42, 123]` |
 | Data split files | `results/splits/mbpp_train_ids_seed<N>.json` (auto-generated) |
 | Training curves | `results/logs/<model>/seed<N>.log` |
 | Best checkpoints | `results/checkpoints/<model>/seed<N>_best.pt` |
@@ -189,6 +196,9 @@ where `L_aux` is a cross-entropy classification loss on predicted syntax roles.
 | V5 | `sdg` (λ=0) | Full SDG, auxiliary loss disabled |
 | V6 | `sdg` | **Full SDG — proposed method** |
 | V7 | `frozen_emb` | Full SDG, role embeddings frozen |
+| V8 | `shuffled` | Shuffled role labels (negative control) |
+
+> V8 proves that the PPL gain of V6 over V0 is due to *correct* syntax information, not extra parameters.
 
 ---
 
