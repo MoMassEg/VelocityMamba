@@ -1,0 +1,59 @@
+# VelocityMamba: Dataset-Level Generalization & Cross-Dataset Transfer Analysis
+# Empirical Response to Reviewer #3: Multi-Benchmark Evaluation across MBPP and HumanEval
+
+fast_mode: true
+seeds: [7, 13, 21, 42, 123]
+seq_len: 64
+batch_size: 64
+
+# Training hyperparameters
+epochs: 15
+base_lr: 0.001
+gate_lr_mult: 2.0
+grad_clip: 1.0
+patience: 5
+warmup_frac: 0.10
+ema_decay: 0.995
+T_restart: 4
+
+# Base model architecture
+d_model: 128
+n_layers: 2
+d_state: 16
+headdim: 32
+expand: 2
+label_smoothing: 0.05
+
+# VelocityMamba specific settings
+default:
+  aux_lambda: 0.05
+  role_dim: 16
+
+tuned:
+  aux_lambda: 0.05
+  role_dim: 32
+
+# Baselines architectures
+baselines:
+  transformer:
+    d_model: 96
+    n_layers: 2
+    nheads: 4
+    dropout: 0.1
+  lstm:
+    d_model: 140
+    n_layers: 2
+    dropout: 0.1
+  gru:
+    d_model: 140
+    n_layers: 2
+    dropout: 0.1
+  mamba:
+    d_model: 128
+    n_layers: 2
+    d_state: 16
+    expand: 2
+    headdim: 32
+  rwkv:
+    d_model: 128
+    n_layers: 2

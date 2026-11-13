@@ -1,0 +1,3 @@
+model,forward_he_pass@1,forward_he_exact_match,forward_he_syntax_rate,reverse_mbpp_pass@1,reverse_mbpp_exact_match,reverse_mbpp_syntax_rate,indomain_he_pass@1
+VelocityMamba-default,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+VelocityMamba-tuned,0.0,0.0,0.0,0.0,0.0,0.0,0.0

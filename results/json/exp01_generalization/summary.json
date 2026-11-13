@@ -1,0 +1,17 @@
+[
+  {
+    "model": "VelocityMamba-tuned",
+    "params": 608150,
+    "n_seeds": 1,
+    "mbpp_in_ppl_mean": 23.0,
+    "mbpp_in_ppl_std": 0.0,
+    "he_cross_ppl_mean": 57.02,
+    "he_cross_ppl_std": 0.0,
+    "forward_transfer_gap": -5.79,
+    "he_in_ppl_mean": 62.81,
+    "he_in_ppl_std": 0.0,
+    "mbpp_rev_cross_ppl_mean": 72.5,
+    "mbpp_rev_cross_ppl_std": 0.0,
+    "reverse_transfer_gap": 49.5
+  }
+]

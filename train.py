@@ -23,31 +23,39 @@ import time
 import random
 import argparse
 import yaml
+from copy import deepcopy
+from dataclasses import dataclass
+from typing import List, Dict, Optional, Tuple
+
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from copy import deepcopy
-from dataclasses import dataclass, field
-from typing import List, Dict, Optional, Tuple
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader
 
 # ── project imports ────────────────────────────────────────────────────────────
 from data.mbpp import (
     load_all_mbpp_snippets, Vocabulary,
     tokenize_python, assign_syntax_roles, snippet_level_split,
 )
+from data.dataset import PythonCodeDataset, make_loaders, _TokenCache, PAD_ID
+from models.base import BaseModel, RMSNorm, EMA, ModelOutput
 from models.mamba_block import SyntaxGatedMamba3LM
-from models.baselines import LSTMLanguageModel, GRULanguageModel, SmallTransformerLM, RWKVLanguageModel
+from models.baselines import (
+    LSTMLanguageModel, GRULanguageModel, SmallTransformerLM,
+    MambaOfficialBaseline, RWKVSmallLM, RWKVLanguageModel
+)
+from metrics.lm import (
+    compute_unsmoothed_nll_ppl, compute_accuracy, compute_role_accuracy, compute_perplexity
+)
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 AMP_ENABLED = (DEVICE == "cuda")
-AMP_DTYPE = torch.bfloat16   # bfloat16 is more stable than float16
+AMP_DTYPE = torch.bfloat16 if (DEVICE == "cuda" and torch.cuda.is_bf16_supported()) else torch.float16
 
 RESULTS_DIR = "results"
 MAIN_CSV = os.path.join(RESULTS_DIR, "tables", "main_lm_results.csv")
-
-SEEDS_PRIMARY = [7, 13, 21, 42, 123]   # 5-seed sweep (reviewer-ready v2)
+SEEDS_PRIMARY = [7, 13, 21, 42, 123]   # 5-seed sweep
 
 
 # ── helpers ────────────────────────────────────────────────────────────────────
@@ -80,119 +88,15 @@ def count_params(model: nn.Module) -> int:
 def _ensure_csv(path: str, fieldnames: list):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if not os.path.exists(path):
-        with open(path, "w", newline="") as f:
+        with open(path, "w", newline="", encoding="utf-8") as f:
             csv.DictWriter(f, fieldnames=fieldnames).writeheader()
 
 
 def _append_csv(row: dict, path: str):
-    with open(path, "a", newline="") as f:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(row.keys()))
         writer.writerow(row)
-
-
-# ── EMA ───────────────────────────────────────────────────────────────────────
-
-class EMA:
-    """Exponential Moving Average of model parameters (stored in float32)."""
-
-    def __init__(self, model: nn.Module, decay: float = 0.995):
-        self.decay = decay
-        self.shadow: Dict[str, torch.Tensor] = {
-            k: v.clone().float() for k, v in model.state_dict().items()
-        }
-
-    def update(self, model: nn.Module):
-        with torch.no_grad():
-            for k, v in model.state_dict().items():
-                self.shadow[k] = self.decay * self.shadow[k] + (1 - self.decay) * v.float()
-
-    def apply(self, model: nn.Module) -> dict:
-        """Load EMA weights into model, return original state dict for restore."""
-        orig = deepcopy(model.state_dict())
-        dev = next(model.parameters()).device
-        dt = next(model.parameters()).dtype
-        model.load_state_dict({k: v.to(dev).to(dt) for k, v in self.shadow.items()})
-        return orig
-
-    def restore(self, model: nn.Module, orig: dict):
-        model.load_state_dict(orig)
-
-
-# ── Dataset ───────────────────────────────────────────────────────────────────
-
-class PythonCodeDataset(Dataset):
-    """
-    Sliding-window dataset over tokenised Python snippets.
-
-    Each item is a pair of (token_ids, role_ids) tensors of length seq_len.
-    Augmentation adds 3 random sub-sequences per snippet when augment=True.
-    """
-
-    def __init__(self, snippets: List[str], vocab: "Vocabulary",
-                 seq_len: int = 64, augment: bool = True, seed: int = 42):
-        rng = random.Random(seed)
-        self.samples: List[Tuple[List[int], List[int]]] = []
-        all_tokens: List[int] = []
-        all_roles: List[int] = []
-
-        for snip in snippets:
-            toks = tokenize_python(snip)
-            roles = assign_syntax_roles(snip, toks)
-            ids = vocab.encode(toks)
-            all_tokens += [vocab.tok2id[vocab.BOS]] + ids + [vocab.tok2id[vocab.EOS]]
-            all_roles += [0] + roles + [0]
-
-            if augment:
-                for _ in range(3):
-                    start = rng.randint(0, max(1, len(ids) - 2))
-                    chunk = ids[start:start + seq_len]
-                    r_chk = roles[start:start + seq_len]
-                    if len(chunk) < 4:
-                        continue
-                    self.samples.append(self._pad(chunk, r_chk, seq_len, vocab))
-
-        for start in range(0, len(all_tokens) - seq_len, seq_len // 2):
-            self.samples.append(
-                self._pad(all_tokens[start:start + seq_len],
-                          all_roles[start:start + seq_len], seq_len, vocab))
-
-    @staticmethod
-    def _pad(t: List[int], r: List[int], seq_len: int,
-             vocab: "Vocabulary") -> Tuple[List[int], List[int]]:
-        pad = seq_len - len(t)
-        t = t[:seq_len] + [vocab.tok2id[vocab.PAD]] * max(pad, 0)
-        r = r[:seq_len] + [0] * max(pad, 0)
-        return t, r
-
-    def __len__(self) -> int:
-        return len(self.samples)
-
-    def __getitem__(self, idx: int) -> Tuple[torch.Tensor, torch.Tensor]:
-        t, r = self.samples[idx]
-        return torch.tensor(t, dtype=torch.long), torch.tensor(r, dtype=torch.long)
-
-
-def make_loaders(snippets: List[str], vocab: "Vocabulary",
-                 seq_len: int = 64, val_frac: float = 0.15,
-                 seed: int = 42, batch: int = 32,
-                 task_ids: Optional[List[int]] = None
-                 ) -> Tuple[DataLoader, DataLoader, List[str], List[str]]:
-    if task_ids is None:
-        task_ids = list(range(len(snippets)))
-    tr_snips, va_snips, tr_ids, va_ids = snippet_level_split(
-        snippets, task_ids, val_frac, seed)
-    tr_ds = PythonCodeDataset(tr_snips, vocab, seq_len, augment=True, seed=seed)
-    va_ds = PythonCodeDataset(va_snips, vocab, seq_len, augment=False, seed=seed)
-    nw = 2 if DEVICE == "cuda" else 0
-    tr_ldr = DataLoader(tr_ds, batch_size=batch, shuffle=True, drop_last=True,
-                        num_workers=nw, pin_memory=(DEVICE == "cuda"),
-                        persistent_workers=(nw > 0))
-    va_ldr = DataLoader(va_ds, batch_size=batch, shuffle=False, drop_last=False,
-                        num_workers=nw, pin_memory=(DEVICE == "cuda"),
-                        persistent_workers=(nw > 0))
-    print(f"[data]  train={len(tr_ds)} val={len(va_ds)} "
-          f"batch={batch} → {len(tr_ldr)} steps/epoch")
-    return tr_ldr, va_ldr, tr_snips, va_snips
 
 
 # ── parameter groups ──────────────────────────────────────────────────────────
@@ -233,7 +137,7 @@ def train_one_model(model: nn.Module,
     """
     model = model.to(DEVICE)
     n_layers = len(model.layers) if hasattr(model, "layers") else 2
-    eff_lr = cfg["base_lr"] / math.sqrt(max(n_layers, 1))
+    eff_lr = cfg.get("base_lr", 8e-4) / math.sqrt(max(n_layers, 1))
 
     if isinstance(model, SyntaxGatedMamba3LM):
         param_groups = _get_param_groups(model, eff_lr, cfg.get("gate_lr_mult", 3.0))
@@ -243,9 +147,8 @@ def train_one_model(model: nn.Module,
     opt = torch.optim.AdamW(param_groups, weight_decay=1e-2, betas=(0.9, 0.95), eps=1e-8)
 
     epochs = cfg.get("epochs", 20)
-    warmup_steps = max(1, int(epochs * len(tr_ldr) * cfg.get("warmup_frac", 0.10)))
-    restart_steps = cfg.get("T_restart", 5) * len(tr_ldr)
-    total_steps = epochs * len(tr_ldr)
+    warmup_steps = max(1, int(epochs * max(len(tr_ldr), 1) * cfg.get("warmup_frac", 0.10)))
+    restart_steps = max(1, cfg.get("T_restart", 5) * len(tr_ldr))
 
     def lr_lambda(step):
         if step < warmup_steps:
@@ -253,12 +156,11 @@ def train_one_model(model: nn.Module,
         sa = step - warmup_steps
         cyc = sa % restart_steps
         p = cyc / max(1, restart_steps)
-        return max(0.05, 0.5 * (1. + math.cos(math.pi * p)))
+        return max(0.05, 0.5 * (1.0 + math.cos(math.pi * p)))
 
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_lambda)
     use_scaler = (AMP_ENABLED and AMP_DTYPE == torch.float16)
-    scaler = torch.cuda.amp.GradScaler(enabled=use_scaler, init_scale=2.**12,
-                                        growth_interval=500)
+    scaler = torch.cuda.amp.GradScaler(enabled=use_scaler, init_scale=2.**12)
     ema = EMA(model, cfg.get("ema_decay", 0.995)) if isinstance(model, SyntaxGatedMamba3LM) else None
     grad_clip = cfg.get("grad_clip", 1.0)
     patience = cfg.get("patience", 7)
@@ -270,15 +172,13 @@ def train_one_model(model: nn.Module,
     patience_cnt = 0
     nan_steps = 0
 
-    log_file = open(log_path, "w") if log_path else None
+    log_file = open(log_path, "w", encoding="utf-8") if log_path else None
     if log_file:
         log_file.write("epoch,train_lm,train_aux,val_ppl,val_acc\n")
 
     for epoch in range(1, epochs + 1):
         model.train()
-        ep_lm = ep_aux = ep_n = 0.
-        t_start = time.perf_counter()
-        total_tokens = 0
+        ep_lm = ep_aux = ep_n = 0.0
 
         for tokens, roles in tr_ldr:
             tokens = tokens.to(DEVICE, non_blocking=True)
@@ -315,9 +215,8 @@ def train_one_model(model: nn.Module,
                     ema.update(model)
 
                 ep_lm += res["lm_loss"].item()
-                ep_aux += res.get("aux_loss", torch.tensor(0.)).item()
+                ep_aux += res.get("aux_loss", torch.tensor(0.0)).item()
                 ep_n += 1
-                total_tokens += tokens.numel()
 
             except Exception as e:
                 print(f"  [train step error] {e}")
@@ -333,7 +232,7 @@ def train_one_model(model: nn.Module,
         # ── validation ────────────────────────────────────────────────────────
         model.eval()
         orig_state = ema.apply(model) if ema is not None else None
-        val_lm = 0.
+        val_lm = 0.0
         corr = tot = 0
 
         with torch.no_grad():
@@ -347,7 +246,7 @@ def train_one_model(model: nn.Module,
                     val_lm += res["lm_loss"].item()
                     pred = res["logits"][:, :-1, :].argmax(-1)
                     tgt = tokens[:, 1:]
-                    mask = tgt != 0
+                    mask = (tgt != PAD_ID)
                     corr += (pred == tgt).masked_select(mask).sum().item()
                     tot += mask.sum().item()
                 except Exception:
@@ -356,7 +255,7 @@ def train_one_model(model: nn.Module,
         if ema is not None:
             ema.restore(model, orig_state)
 
-        val_ppl = math.exp(min(val_lm / max(len(va_ldr), 1), 20))
+        val_ppl = math.exp(min(val_lm / max(len(va_ldr), 1), 20.0))
         val_acc = corr / max(tot, 1)
         history["val_ppl"].append(val_ppl)
         history["val_acc"].append(val_acc)
@@ -397,49 +296,6 @@ def train_one_model(model: nn.Module,
     return history
 
 
-# ── metric helpers ─────────────────────────────────────────────────────────────
-
-def compute_perplexity(model: nn.Module, loader: DataLoader, device: str = DEVICE) -> float:
-    model.eval()
-    total = n = 0.
-    with torch.no_grad():
-        for tokens, roles in loader:
-            tokens = tokens.to(device)
-            roles = roles.to(device)
-            try:
-                res = model(tokens, role_labels=roles)
-                if torch.isfinite(res["lm_loss"]):
-                    total += res["lm_loss"].item()
-                    n += 1
-            except Exception:
-                continue
-    return math.exp(min(total / max(n, 1), 20))
-
-
-def compute_role_accuracy(model: nn.Module, loader: DataLoader, device: str = DEVICE) -> float:
-    if not isinstance(model, SyntaxGatedMamba3LM):
-        return float("nan")
-    model.eval()
-    corr = tot = 0
-    fl = model.layers[0]
-    with torch.no_grad():
-        for tokens, roles in loader:
-            tokens = tokens.to(device)
-            roles = roles.to(device)
-            try:
-                h = model.embed(tokens)
-                _, _, rl = fl.syntax_gate(h)
-                if rl is None:
-                    continue
-                pred = rl.argmax(-1)
-                mask = tokens != 0
-                corr += (pred == roles).masked_select(mask).sum().item()
-                tot += mask.sum().item()
-            except Exception:
-                continue
-    return corr / max(tot, 1)
-
-
 def measure_throughput(model: nn.Module, vocab_size: int,
                        seq_len: int = 64, batch: int = 16,
                        n_warmup: int = 10, n_runs: int = 30) -> Tuple[float, float]:
@@ -463,7 +319,7 @@ def measure_throughput(model: nn.Module, vocab_size: int,
         tps = (n_runs * batch * seq_len) / elapsed
         return tps, lat_ms
     except Exception:
-        return 0., 0.
+        return 0.0, 0.0
 
 
 # ── model catalogue ───────────────────────────────────────────────────────────
@@ -471,7 +327,7 @@ def measure_throughput(model: nn.Module, vocab_size: int,
 def build_model_catalogue(vocab_size: int):
     """
     Returns the full list of models for the main experiment sweep.
-    Each entry: (label, gate_type_or_none, model_cls, model_cfg, train_cfg_overrides)
+    Each entry: (label, gate_type_or_none, model_cls, model_cfg, train_cfg_overrides, exp_tag)
     """
     BASE_ARCH = dict(vocab_size=vocab_size, d_model=128, n_layers=2,
                      d_state=16, headdim=32, expand=2, label_smoothing=0.05)
@@ -483,29 +339,23 @@ def build_model_catalogue(vocab_size: int):
                        patience=7, warmup_frac=0.10, ema_decay=0.995, T_restart=5)
 
     return [
-        ("B1-NoGate",            "none",    SyntaxGatedMamba3LM, CFG_DEFAULT, TR_BASE,  "EXP-01"),
-        ("B2-Uniform",           "uniform", SyntaxGatedMamba3LM, CFG_DEFAULT, TR_BASE,  "EXP-01"),
-        ("B3-Fixed",             "fixed",   SyntaxGatedMamba3LM, CFG_DEFAULT, TR_BASE,  "EXP-01"),
-        ("B4-Static",            "static",  SyntaxGatedMamba3LM, CFG_DEFAULT, TR_BASE,  "EXP-01"),
-        ("VelocityMamba-default","sdg",     SyntaxGatedMamba3LM, CFG_DEFAULT, TR_MAIN,  "EXP-05"),
-        ("VelocityMamba-tuned",   "sdg",     SyntaxGatedMamba3LM, CFG_BEST,    TR_MAIN,  "EXP-05"),
-        ("LSTM",      None, LSTMLanguageModel,  dict(vocab_size=vocab_size, d_model=140, n_layers=2, dropout=0.1), TR_BASE, "EXP-04"),
-        ("GRU",       None, GRULanguageModel,   dict(vocab_size=vocab_size, d_model=140, n_layers=2, dropout=0.1), TR_BASE, "EXP-04"),
-        ("Transformer", None, SmallTransformerLM, dict(vocab_size=vocab_size, d_model=96, n_layers=2, nheads=4, dropout=0.1), TR_BASE, "EXP-04"),
-        ("RWKV-tiny", None, RWKVLanguageModel,  dict(vocab_size=vocab_size, d_model=128, n_layers=2, dropout=0.1), TR_BASE, "EXP-04"),
+        ("B1-NoGate",             "none",    SyntaxGatedMamba3LM,   CFG_DEFAULT, TR_BASE,  "EXP-01"),
+        ("B2-Uniform",            "uniform", SyntaxGatedMamba3LM,   CFG_DEFAULT, TR_BASE,  "EXP-01"),
+        ("B3-Fixed",              "fixed",   SyntaxGatedMamba3LM,   CFG_DEFAULT, TR_BASE,  "EXP-01"),
+        ("B4-Static",             "static",  SyntaxGatedMamba3LM,   CFG_DEFAULT, TR_BASE,  "EXP-01"),
+        ("VelocityMamba-default", "sdg",     SyntaxGatedMamba3LM,   CFG_DEFAULT, TR_MAIN,  "EXP-05"),
+        ("VelocityMamba-tuned",   "sdg",     SyntaxGatedMamba3LM,   CFG_BEST,    TR_MAIN,  "EXP-05"),
+        ("Mamba-official",        None,      MambaOfficialBaseline, dict(vocab_size=vocab_size, d_model=128, n_layers=2, d_state=16, expand=2, headdim=32), TR_BASE, "EXP-04"),
+        ("LSTM",                  None,      LSTMLanguageModel,     dict(vocab_size=vocab_size, d_model=140, n_layers=2, dropout=0.1), TR_BASE, "EXP-04"),
+        ("GRU",                   None,      GRULanguageModel,      dict(vocab_size=vocab_size, d_model=140, n_layers=2, dropout=0.1), TR_BASE, "EXP-04"),
+        ("Transformer",           None,      SmallTransformerLM,    dict(vocab_size=vocab_size, d_model=96, n_layers=2, nheads=4, dropout=0.1), TR_BASE, "EXP-04"),
+        ("RWKV-tiny",             None,      RWKVSmallLM,           dict(vocab_size=vocab_size, d_model=128, n_layers=2), TR_BASE, "EXP-04"),
     ]
 
 
 # ── main sweep ────────────────────────────────────────────────────────────────
 
 def run_main_sweep(seeds: List[int] = SEEDS_PRIMARY, model_filter: Optional[str] = None):
-    """
-    Run the full main experiment: all models × all seeds.
-
-    Args:
-        seeds:         list of integer random seeds.
-        model_filter:  if given, only run models whose label contains this string.
-    """
     snippets, task_ids = load_all_mbpp_snippets()
     vocab = Vocabulary(snippets)
 
@@ -527,7 +377,7 @@ def run_main_sweep(seeds: List[int] = SEEDS_PRIMARY, model_filter: Optional[str]
             set_seed(seed)
 
             tr_ldr, va_ldr, _, _ = make_loaders(
-                snippets, vocab, seed=seed, batch=32, task_ids=task_ids)
+                snippets, vocab, seed=seed, batch=32, task_ids=task_ids, device=DEVICE)
 
             if gate_type is not None:
                 model = model_cls(**model_cfg, gate_type=gate_type).to(DEVICE)
@@ -549,10 +399,10 @@ def run_main_sweep(seeds: List[int] = SEEDS_PRIMARY, model_filter: Optional[str]
                     model, tr_ldr, va_ldr, train_cfg,
                     label=f"{label}[s={seed}]", log_path=log_path)
 
-                ppl = compute_perplexity(model, va_ldr)
+                ppl = compute_perplexity(model, va_ldr, device=DEVICE)
                 best_ppl = min(hist["val_ppl"]) if hist["val_ppl"] else ppl
-                val_acc = max(hist["val_acc"]) if hist["val_acc"] else 0.
-                role_acc = compute_role_accuracy(model, va_ldr)
+                val_acc = max(hist["val_acc"]) if hist["val_acc"] else 0.0
+                role_acc = compute_role_accuracy(model, va_ldr, device=DEVICE)
                 tps, _ = measure_throughput(model, vocab.vocab_size)
                 ppls.append(ppl)
 
@@ -586,7 +436,7 @@ def run_main_sweep(seeds: List[int] = SEEDS_PRIMARY, model_filter: Optional[str]
 
         if ppls:
             mu = float(np.mean(ppls))
-            se = float(np.std(ppls, ddof=1)) * 1.96 if len(ppls) > 1 else 0.
+            se = float(np.std(ppls, ddof=1)) * 1.96 if len(ppls) > 1 else 0.0
             print(f"\n  {label}  μ={mu:.2f}  95%CI=[{mu-se:.2f},{mu+se:.2f}]  "
                   f"σ={float(np.std(ppls)):.2f}")
 

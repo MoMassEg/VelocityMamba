@@ -1,0 +1,5 @@
+model,seed,train_dataset,params,best_epoch,best_val_ppl,best_val_acc,in_domain_eval_dataset,in_domain_ppl,in_domain_nll,in_domain_acc,cross_eval_dataset,cross_ppl,cross_nll,cross_acc,transfer_delta_ppl
+VelocityMamba-default,42,MBPP,592150,10,859.9579412769224,0.2617046818727491,MBPP,59.011,4.0777,0.3239,HumanEval,99.252,4.5977,0.2222,40.241
+VelocityMamba-default,42,HumanEval,592150,10,2479.189296504896,0.01646090534979424,HumanEval,914.268,6.8181,0.1987,MBPP,888.916,6.79,0.2309,-25.352
+VelocityMamba-tuned,42,MBPP,608150,10,94.83007348840755,0.3277310924369748,MBPP,23.003,3.1356,0.4279,HumanEval,57.02,4.0434,0.3127,34.017
+VelocityMamba-tuned,42,HumanEval,608150,10,256.70144389713477,0.2419886193471099,HumanEval,62.809,4.1401,0.2986,MBPP,72.503,4.2836,0.3061,9.694

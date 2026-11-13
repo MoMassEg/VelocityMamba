@@ -1,0 +1,2 @@
+model,params,n_seeds,mbpp_in_ppl_mean,mbpp_in_ppl_std,he_cross_ppl_mean,he_cross_ppl_std,forward_transfer_gap,he_in_ppl_mean,he_in_ppl_std,mbpp_rev_cross_ppl_mean,mbpp_rev_cross_ppl_std,reverse_transfer_gap
+VelocityMamba-tuned,608150,1,23.0,0.0,57.02,0.0,-5.79,62.81,0.0,72.5,0.0,49.5
